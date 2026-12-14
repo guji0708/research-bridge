@@ -1,0 +1,26 @@
+{
+  "id": "case_021",
+  "title": "光学镊子 — 从激光冷却到单分子操控",
+  "from_fields": [
+    "原子物理",
+    "光学"
+  ],
+  "to_field": "分子生物学/生物物理",
+  "problem": "如何在不接触的情况下操控单个生物分子？",
+  "source_discovery": "Ashkin(1970)发现聚焦激光束可俘获微粒—光镊原理(1986)。Chu/Cohen-Tannoudji/Phillips用激光冷却捕获原子获1997诺贝尔奖。",
+  "key_cross_disciplinary_insight": "光子的动量传递=力的载体，聚焦激光形成三维势阱=无接触的'光手'。从冷却原子→操控细胞/单分子(DNA/马达蛋白)。",
+  "transfer_mechanism": "物理原理→生物应用：光学散射力+梯度力→trap单个生物大分子→测力学性质(pN级力谱)。",
+  "impact": "2018诺贝尔奖(Ashkin)。单分子生物物理由此诞生，直接测量kinesin步进力、DNA弹性、核糖体翻译力。",
+  "lessons": "基础物理的技术发明往往在完全不同的领域产生最大影响。",
+  "key_papers": [
+    "Ashkin PRL 1986",
+    "Svoboda & Block Annu Rev 1994",
+    "Bustamante Science 2003"
+  ],
+  "tags": [
+    "光学",
+    "单分子",
+    "力谱",
+    "诺贝尔奖"
+  ]
+}

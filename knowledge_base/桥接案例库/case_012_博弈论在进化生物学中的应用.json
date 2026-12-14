@@ -1,0 +1,17 @@
+{
+  "id": "CASE-012",
+  "title": "博弈论在进化生物学中的应用",
+  "year": 1973,
+  "from_fields": [
+    "经济学",
+    "博弈论"
+  ],
+  "to_field": "进化生物学/行为生态学",
+  "problem": "动物利他行为(如蜜蜂自杀攻击入侵者)如何通过自然选择演化出来？",
+  "source_discovery": "Nash均衡(1950)描述了理性个体的最优策略→Maynard Smith & Price(1973)提出进化稳定策略(ESS)",
+  "transfer_mechanism": "博弈论中的支付函数→生殖适合度(fitness)，策略更新→自然选择",
+  "key_cross_disciplinary_insight": "自然选择本身就是一个优化过程，其均衡概念(ESS)与博弈论均衡(NE)在数学上高度相关",
+  "verification_evidence": "鹰鸽博弈精确预测了动物打斗行为的频率分布",
+  "impact": "行为生态学的数学基础，解释了从利他到合作的广泛行为现象",
+  "cross_discipline_type": "框架迁移(从理性决策到进化动力学)"
+}

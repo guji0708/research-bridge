@@ -1,0 +1,17 @@
+{
+  "id": "CASE-006",
+  "title": "DNA纳米技术",
+  "year": 1982,
+  "from_fields": [
+    "分子生物学",
+    "DNA化学"
+  ],
+  "to_field": "材料科学/纳米技术",
+  "problem": "如何自下而上构建精确纳米结构？",
+  "source_discovery": "DNA双螺旋的碱基互补配对(A-T, C-G)具有极高的特异性和可预测性",
+  "transfer_mechanism": "Seeman(1982)提出用DNA而不是生物遗传信息载体作为结构材料→DNA折纸术(Rothemund 2006)→任意二维三维纳米结构",
+  "key_cross_disciplinary_insight": "DNA不仅是信息的载体，更是可编程的自组装结构单元",
+  "verification_evidence": "DNA折纸术可构建100nm以下的任意几何结构，精度达亚纳米级",
+  "impact": "纳米药物载体、纳米机器人、分子计算、生物传感器",
+  "cross_discipline_type": "功能重定义(从信息存储到结构材料)"
+}

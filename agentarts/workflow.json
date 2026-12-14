@@ -1,0 +1,175 @@
+{
+  "$schema": "researchbridge/agentarts-workflow/v1",
+  "_comment": "研探号全流程 — AgentArts 工作流配置描述（平台无官方 JSON 导出，本文件为可复现的结构化配置清单）",
+  "name": "研探号全流程",
+  "display_name": "研探号_研探号全流程",
+  "type": "chat_workflow",
+  "platform": {
+    "cloud": "HuaweiCloud",
+    "service": "AgentArts",
+    "region": "cn-southwest-2",
+    "runtime_name": "agent-arts-db6c264e9aa04f4093d1f45a60e229f7"
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "name": "开始",
+      "type": "start",
+      "inputs": [
+        { "name": "query", "type": "string", "description": "用户输入" }
+      ],
+      "outputs": [{ "name": "query", "type": "string" }]
+    },
+    {
+      "id": "search",
+      "name": "检索",
+      "type": "llm",
+      "prompt": "prompts/检索Agent.txt",
+      "user_prompt": "{{query}}",
+      "inputs": [
+        { "name": "query", "type": "string", "ref": "start.query" }
+      ],
+      "outputs": [
+        { "name": "raw_output", "type": "string", "description": "该节点原始输出" }
+      ],
+      "tools": [
+        "search_arxiv",
+        "search_semantic_scholar",
+        "search_pubmed",
+        "cross_discipline_search",
+        "get_paper_abstract",
+        "find_bridge_papers"
+      ],
+      "knowledge_bases": []
+    },
+    {
+      "id": "read",
+      "name": "精读",
+      "type": "llm",
+      "prompt": "prompts/精读Agent.txt",
+      "user_prompt": "{{query}}",
+      "inputs": [
+        { "name": "query", "type": "string", "ref": "search.raw_output" }
+      ],
+      "outputs": [
+        { "name": "raw_output", "type": "string", "description": "该节点原始输出" }
+      ],
+      "tools": [],
+      "knowledge_bases": []
+    },
+    {
+      "id": "bridge",
+      "name": "桥接",
+      "type": "llm",
+      "prompt": "prompts/桥接Agent.txt",
+      "user_prompt": "{{query}}",
+      "inputs": [
+        { "name": "query", "type": "string", "ref": "read.raw_output" }
+      ],
+      "outputs": [
+        { "name": "raw_output", "type": "string", "description": "该节点原始输出" }
+      ],
+      "tools": [
+        "term_lookup",
+        "cross_field_map",
+        "find_analogies",
+        "search_cases",
+        "explore",
+        "get_stats",
+        "get_gold_cases"
+      ],
+      "knowledge_bases": ["kb_term_mapping", "kb_bridge_cases", "kb_gold_cases"]
+    },
+    {
+      "id": "hypothesis",
+      "name": "假设",
+      "type": "llm",
+      "prompt": "prompts/假设Agent.txt",
+      "user_prompt": "{{query}}",
+      "inputs": [
+        { "name": "query", "type": "string", "ref": "bridge.raw_output" }
+      ],
+      "outputs": [
+        { "name": "raw_output", "type": "string", "description": "该节点原始输出" }
+      ],
+      "quality_gate": {
+        "min_confidence": 0.7,
+        "filter_trivial_pairs": true,
+        "retry_on_fail": true
+      }
+    },
+    {
+      "id": "review",
+      "name": "综述",
+      "type": "llm",
+      "prompt": "prompts/综述Agent.txt",
+      "user_prompt": "{{query}}",
+      "inputs": [
+        { "name": "query", "type": "string", "ref": "hypothesis.raw_output" }
+      ],
+      "outputs": [
+        { "name": "raw_output", "type": "string", "description": "该节点原始输出" }
+      ]
+    },
+    {
+      "id": "end",
+      "name": "结束",
+      "type": "end",
+      "inputs": [
+        { "name": "result", "type": "string", "ref": "review.raw_output", "description": "最终输出" }
+      ],
+      "outputs": [{ "name": "result", "type": "string" }]
+    }
+  ],
+  "edges": [
+    ["start", "search"],
+    ["search", "read"],
+    ["read", "bridge"],
+    ["bridge", "hypothesis"],
+    ["hypothesis", "review"],
+    ["review", "end"]
+  ],
+  "knowledge_bases": [
+    {
+      "id": "kb_term_mapping",
+      "name": "跨学科术语映射表",
+      "file": "knowledge_base/agentarts_ready/kb_术语跨学科映射表.txt",
+      "entries": 113,
+      "discipline_pairs": 13,
+      "retrieval": { "mode": "vector", "top_k": 5, "threshold": 0.5 }
+    },
+    {
+      "id": "kb_bridge_cases",
+      "name": "桥接案例库",
+      "file": "knowledge_base/agentarts_ready/kb_桥接案例库.txt",
+      "entries": 30,
+      "retrieval": { "mode": "vector", "top_k": 5, "threshold": 0.5 }
+    },
+    {
+      "id": "kb_gold_cases",
+      "name": "金牌桥接案例库",
+      "file": "knowledge_base/agentarts_ready/kb_金牌桥接案例库.txt",
+      "entries": 12,
+      "retrieval": { "mode": "vector", "top_k": 3, "threshold": 0.6 }
+    }
+  ],
+  "mcp_services": [
+    {
+      "name": "research-bridge-handler",
+      "deploy": "FunctionGraph",
+      "entry": "mcp_server/fg_handler.handler",
+      "runtime": "Python3.9",
+      "transport": "http",
+      "tools": 13
+    }
+  ],
+  "channels": {
+    "api": { "published": true, "invoke_path": "/runtimes/{runtime_name}/invocations" },
+    "web": {
+      "published": true,
+      "daily_quota": 100,
+      "share_scope": "current_tenant",
+      "note": "每次更新版本后必须重新生成链接，否则旧 code 返回 403 AgentArts.11010304"
+    }
+  }
+}

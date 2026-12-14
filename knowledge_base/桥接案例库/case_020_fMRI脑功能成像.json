@@ -1,0 +1,17 @@
+{
+  "id": "CASE-020",
+  "title": "fMRI脑功能成像",
+  "year": 1990,
+  "from_fields": [
+    "物理学",
+    "核磁共振"
+  ],
+  "to_field": "神经科学/认知科学",
+  "problem": "如何非侵入式观察活体人脑的功能活动？",
+  "source_discovery": "BOLD(血氧水平依赖)效应：活跃脑区血流量增加→脱氧血红蛋白浓度降低→MRI信号增强(Ogawa et al. 1990)",
+  "transfer_mechanism": "物理学的核磁共振原理→临床MRI→功能MRI→脑网络连接组学",
+  "key_cross_disciplinary_insight": "神经活动=电信号→代谢=血氧变化=磁信号变化=可测量。整个链条中每一步的信息转换都是线性且可逆的",
+  "verification_evidence": "fMRI已成为认知神经科学的标准工具，年均>10,000篇fMRI论文",
+  "impact": "从脑区功能定位到全脑连接组(Human Connectome Project)",
+  "cross_discipline_type": "物理现象到认知科学(从核磁共振到脑功能映射)"
+}

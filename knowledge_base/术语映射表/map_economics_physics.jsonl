@@ -1,0 +1,6 @@
+{"id": "MAP-111", "src_term": "供需均衡", "src_field": "经济学", "target_term": "热平衡", "target_field": "热力学", "relation": "概念类比", "confidence": 0.81, "explanation": "Adam Smith看不见的手=热力学第二定律，市场均衡=自由能最小化的统计力学类比"}
+{"id": "MAP-112", "src_term": "随机波动率", "src_field": "金融数学", "target_term": "湍流", "target_field": "流体动力学", "relation": "数学同源", "confidence": 0.83, "explanation": "Heston模型随机波动率=湍流速度脉动，都服从多尺度随机过程(Kolmogorov尺度律)"}
+{"id": "MAP-113", "src_term": "幂律分布", "src_field": "经济物理学", "target_term": "临界现象", "target_field": "统计物理", "relation": "数学同源", "confidence": 0.9, "explanation": "Pareto财富分布=Ising模型临界指数，自组织临界性(Bak沙堆模型)→普遍性类"}
+{"id": "MAP-114", "src_term": "网络外部性", "src_field": "信息经济学", "target_term": "相变", "target_field": "统计物理", "relation": "概念类比", "confidence": 0.78, "explanation": "技术采纳的临界质量=渗流阈值，Metcalfe定律→协同作用→二级相变曲线"}
+{"id": "MAP-115", "src_term": "期权定价", "src_field": "金融工程", "target_term": "热传导方程", "target_field": "数学物理", "relation": "数学同源", "confidence": 0.95, "explanation": "Black-Scholes PDE=扩散方程(热传导方程解析解)，d1/d2→误差函数"}
+{"id": "MAP-116", "src_term": "规模报酬", "src_field": "微观经济学", "target_term": "标度律", "target_field": "复杂系统/物理", "relation": "概念类比", "confidence": 0.8, "explanation": "生产函数Y=AK^αL^(1-α)=Kleiber代谢3/4定律=城市标度律，都服从幂律"}

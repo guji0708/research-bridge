@@ -1,0 +1,26 @@
+{
+  "id": "case_025",
+  "title": "几何深度学习 — 从微分几何到蛋白质界面预测",
+  "from_fields": [
+    "微分几何",
+    "图神经网络"
+  ],
+  "to_field": "结构生物学/蛋白质设计",
+  "problem": "如何让神经网络理解蛋白质三维结构中的几何关系（旋转/平移不变性）？",
+  "source_discovery": "SE(3)-等变网络(Thomas 2018, Tensor Field Networks)用球谐函数和张量积实现三维旋转等变性。Gainza(2020)将几何深度学习用于蛋白质表面指纹(dMaSIF)。",
+  "key_cross_disciplinary_insight": "蛋白质表面局部几何=黎曼流形的离散版本。测地距离/曲率→化学互补性。Riemannian manifold→离散曲面→图上的曲面卷积。",
+  "transfer_mechanism": "微分几何→蛋白质设计：曲面补丁→化学+几何特征→SE(3)不变描述子→结合界面预测→de novo binder设计。",
+  "impact": "EPFL/Lausanne团队用此方法设计了新冠Spike蛋白的新型binder。Baker Lab(RFdiffusion)用几何扩散模型做蛋白质设计。",
+  "lessons": "当数据结构是几何的(3D蛋白)，你的模型也应该尊重那个几何(SE(3)等变性)——这是现代AI设计的核心法则。",
+  "key_papers": [
+    "Gainza Nat Methods 2020(dMaSIF)",
+    "Thomas NeurIPS 2018(TFN)",
+    "Watson Nature 2023(RFdiffusion)"
+  ],
+  "tags": [
+    "几何深度学习",
+    "SE(3)",
+    "蛋白质设计",
+    "微分几何"
+  ]
+}

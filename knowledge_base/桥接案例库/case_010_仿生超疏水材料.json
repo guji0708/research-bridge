@@ -1,0 +1,17 @@
+{
+  "id": "CASE-010",
+  "title": "仿生超疏水材料",
+  "year": 1997,
+  "from_fields": [
+    "植物学",
+    "表面物理学"
+  ],
+  "to_field": "材料科学/表面工程",
+  "problem": "如何制造自清洁、防水的表面？",
+  "source_discovery": "Barthlott & Neinhuis(1997)发现荷叶效应：荷叶表面的微纳复合结构(微米级乳突+纳米级蜡质晶体)导致水滴接触角>160°+滚动角<5°",
+  "transfer_mechanism": "荷叶表面微纳复合结构→人工超疏水表面(飞秒激光/化学刻蚀/纳米涂层/模板法)",
+  "key_cross_disciplinary_insight": "生物表面的功能不是材料本身决定的而是微纳结构决定的，结构可以脱离生物材料复现",
+  "verification_evidence": "仿荷叶涂层商品化(Rust-Oleum NeverWet等)",
+  "impact": "自清洁玻璃、防冰涂层、油水分离膜、减阻表面",
+  "cross_discipline_type": "结构复制(从生物表面结构到人工结构化表面)"
+}

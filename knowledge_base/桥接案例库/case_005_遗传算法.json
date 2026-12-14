@@ -1,0 +1,17 @@
+{
+  "id": "CASE-005",
+  "title": "遗传算法",
+  "year": 1975,
+  "from_fields": [
+    "生物学",
+    "进化论"
+  ],
+  "to_field": "CS/AI/优化理论",
+  "problem": "如何在复杂搜索空间中找到全局最优解？",
+  "source_discovery": "Darwin的自然选择(1859)：适者生存+随机变异→物种适应性演化",
+  "transfer_mechanism": "Holland(1975)提出遗传算法：编码→选择→交叉→变异→迭代优化→适应度函数评价",
+  "key_cross_disciplinary_insight": "自然选择=并行随机搜索+适应度驱动的定向过程，这个机制不依赖被优化问题的具体形式",
+  "verification_evidence": "进化策略在神经网络超参数搜索中大规模应用",
+  "impact": "多目标优化、神经网络架构搜索(NAS)、工程设计优化",
+  "cross_discipline_type": "机制复刻(从生物进化到计算优化)"
+}

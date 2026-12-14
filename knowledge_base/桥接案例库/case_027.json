@@ -1,0 +1,26 @@
+{
+  "id": "case_027",
+  "title": "语言模型发现新抗生素 — 从NLP到抗耐药菌",
+  "from_fields": [
+    "自然语言处理",
+    "蛋白质语言模型"
+  ],
+  "to_field": "抗生素发现/微生物学",
+  "problem": "抗生素耐药性(AMR)是WHO十大健康威胁，如何加速发现全新结构类别的抗生素？",
+  "source_discovery": "蛋白质语言模型(ESM/Rives 2019)在数十亿蛋白质序列上训练，学会氨基酸'语法'。Collins组(Stokes 2020)用NLP方法挖掘抗菌肽。",
+  "key_cross_disciplinary_insight": "蛋白质序列→氨基酸词表→NLP语言模型预训练→表征空间包含抗菌活性'语义'。抗菌肽→表征空间中的特定聚类→分类器筛选→实验验证→Halicin(全新结构抗生素)。",
+  "transfer_mechanism": "NLP→抗生素挖掘：大蛋白质语言模型→肽段表征→抗菌活性分类器→in silico筛选→合成→MIC测试→发现结构全新的抗生素。",
+  "impact": "Cell 2020(Halicin)被引5000+。2023年同一团队用蛋白质语言模型发现Abaucin(鲍曼不动杆菌特异性)，精准窄谱。",
+  "lessons": "基础模型的表征学到的远多于我们显式教它的——跨学科利用这些隐藏知识是最前沿的创新范式。",
+  "key_papers": [
+    "Stokes Cell 2020",
+    "Liu Nature Chem Biol 2023(Abaucin)",
+    "Rives PNAS 2021(ESM)"
+  ],
+  "tags": [
+    "蛋白质语言模型",
+    "抗生素",
+    "NLP",
+    "AMR"
+  ]
+}

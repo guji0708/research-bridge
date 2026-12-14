@@ -1,0 +1,17 @@
+{
+  "id": "CASE-018",
+  "title": "合成生物学",
+  "year": 2000,
+  "from_fields": [
+    "分子生物学",
+    "电子工程"
+  ],
+  "to_field": "生物工程",
+  "problem": "能否像设计电子电路一样设计生物系统？",
+  "source_discovery": "DNA重组技术(1973)+PCR(1983)+DNA测序(1977)+DNA合成技术进步",
+  "transfer_mechanism": "电子工程的标准化/模块化/层次化设计哲学→标准化生物元件(BioBricks)→基因电路→代谢通路工程",
+  "key_cross_disciplinary_insight": "工程学的基础理念(抽象层次/标准化接口/可靠性设计)可以应用于生物学",
+  "verification_evidence": "青蒿素半合成通路在酵母中的工程化(Keasling Lab, 2006)",
+  "impact": "生物制造、人工生命、生物传感器、基因治疗",
+  "cross_discipline_type": "工程范式迁移(从电子工程到生物工程)"
+}

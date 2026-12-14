@@ -1,0 +1,17 @@
+# 研探号 ResearchBridge — Python 依赖
+#
+# 设计原则：核心 MCP 服务零第三方依赖，仅用 Python 标准库
+# （urllib / json / xml.etree），确保在华为云 FunctionGraph
+# 函数中可直接运行、冷启动最快。
+#
+# Python >= 3.9
+#
+# 可选：仅当需要批量重建知识库（knowledge_base/*.py）时安装
+# 以下依赖之一用于数据校验与导出（非运行必需）。
+
+# --- 可选：知识库构建脚本依赖（非运行必需） ---
+# pandas>=2.0
+# openpyxl>=3.1
+
+# --- 可选：本地以 MCP stdio 客户端调试时 ---
+# mcp>=1.0.0

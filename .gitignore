@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+venv/
+.venv/
+env/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+*.zip
+
+# Local secrets / keys
+.env
+*.key
+api_keys.json
+
+# AgentArts local exports
+.agentarts_local/

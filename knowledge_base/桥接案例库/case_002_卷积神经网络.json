@@ -1,0 +1,17 @@
+{
+  "id": "CASE-002",
+  "title": "卷积神经网络(CNN)的生物学起源",
+  "year": 1980,
+  "from_fields": [
+    "神经科学",
+    "视觉皮层生理学"
+  ],
+  "to_field": "计算机科学/深度学习",
+  "problem": "如何让计算机识别图像中的物体？",
+  "source_discovery": "Hubel & Wiesel(1959-1962)发现猫的初级视觉皮层存在简单细胞(检测边缘方向)和复杂细胞(检测边缘位置不变性)的分层结构",
+  "transfer_mechanism": "Fukushima(1980)提出Neocognitron→LeCun(1989-1998)发展为现代CNN，将视觉皮层分层架构转化为卷积层+池化层的计算架构",
+  "key_cross_disciplinary_insight": "视觉皮层从局部感受野到全局感知的分层抽象是通用的信息处理策略，可以脱离生物硬件在算法层面实现",
+  "verification_evidence": "AlexNet(2012)在ImageNet上击败所有传统方法，证实了CNN架构的有效性",
+  "impact": "深度学习革命的基础架构之一，支撑了计算机视觉、自动驾驶、医学影像分析",
+  "cross_discipline_type": "架构迁移(从生物神经架构到计算架构)"
+}

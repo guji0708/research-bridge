@@ -1,0 +1,17 @@
+{
+  "id": "CASE-013",
+  "title": "拓扑绝缘体的发现",
+  "year": 2005,
+  "from_fields": [
+    "凝聚态物理",
+    "拓扑学"
+  ],
+  "to_field": "电子工程/自旋电子学",
+  "problem": "能否实现无耗散的电子输运？",
+  "source_discovery": "Kane & Mele(2005)发现量子自旋霍尔效应→拓扑绝缘体：体态绝缘但表面态无耗散导通，受时间反演对称性保护",
+  "transfer_mechanism": "拓扑不变量(Z2拓扑数)→材料设计→低功耗自旋电子学器件",
+  "key_cross_disciplinary_insight": "拓扑学中的不变量不是抽象的数学游戏——它们在凝聚态系统中对应真实的、可测量的物理量",
+  "verification_evidence": "HgTe量子阱(2007)和Bi2Se3(2009)实验验证了拓扑表面态的无耗散输运",
+  "impact": "2016年诺贝尔物理学奖，低功耗电子学、拓扑量子计算",
+  "cross_discipline_type": "数学到物理(拓扑不变量的物理实现)"
+}

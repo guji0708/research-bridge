@@ -1,0 +1,17 @@
+{
+  "id": "CASE-004",
+  "title": "强化学习的心理学起源",
+  "year": 1980,
+  "from_fields": [
+    "心理学",
+    "行为主义"
+  ],
+  "to_field": "CS/AI/强化学习",
+  "problem": "智能体如何在未知环境中通过试错学习最优策略？",
+  "source_discovery": "Thorndike的效果律(1911)：导致满意结果的行为被强化，导致不满意结果的行为被削弱。Skinner的操作性条件反射(1938)：行为由其后果塑造",
+  "transfer_mechanism": "Sutton & Barto(1980s)将效果律数学化为时间差分(TD)误差学习规则→Q-learning→Deep Q-Network→现代RL",
+  "key_cross_disciplinary_insight": "试错学习不是次优方案而是解决探索-利用困境的核心机制，动物行为学已经验证了数十亿年",
+  "verification_evidence": "AlphaGo(2016)击败李世石，DQN玩Atari游戏超越人类",
+  "impact": "机器人控制、游戏AI、LLM对齐(RLHF)、自动驾驶决策",
+  "cross_discipline_type": "机制数学化(从心理学行为规律到数学算法)"
+}

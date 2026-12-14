@@ -1,0 +1,26 @@
+{
+  "id": "case_022",
+  "title": "图神经网络 — 从有机化学到药物性质预测",
+  "from_fields": [
+    "图论",
+    "深度学习"
+  ],
+  "to_field": "药物化学/计算化学",
+  "problem": "如何用分子结构直接预测其理化性质和生物活性？",
+  "source_discovery": "GNN(Merkwirth 2005, Scarselli 2009)将深度学习推广到图结构数据。Duvenaud(2015)提出分子图上的神经指纹(neural fingerprint)。",
+  "key_cross_disciplinary_insight": "分子=原子节点+化学键边的图，GNN消息传递=原子间电子效应/空间效应的归纳偏置。分子图的同构不变性=GNN的置换不变性。",
+  "transfer_mechanism": "图论算法→分子表示：分子图→GNN消息传递→分子指纹向量→性质预测(溶解度/毒性/活性)。",
+  "impact": "MIT的chemprop(GNN QSAR)广泛使用。AlphaFold也用GNN处理蛋白质图。MIT与多家药企合作用于ADMET预测。",
+  "lessons": "适合问题结构的归纳偏置比大数据更重要：GNN的图不变性天然适合化学。",
+  "key_papers": [
+    "Duvenaud NIPS 2015",
+    "Gilmer ICML 2017(MPNN)",
+    "Yang J Chem Inf Model 2019(chemprop)"
+  ],
+  "tags": [
+    "GNN",
+    "药物发现",
+    "QSAR",
+    "分子图"
+  ]
+}

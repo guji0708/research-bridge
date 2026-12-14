@@ -1,0 +1,17 @@
+{
+  "id": "CASE-017",
+  "title": "微流控芯片",
+  "year": 1990,
+  "from_fields": [
+    "物理",
+    "微米尺度流体力学"
+  ],
+  "to_field": "生物学/医学诊断",
+  "problem": "如何用微量样品(一滴血)完成复杂的生化分析？",
+  "source_discovery": "层流效应(低雷诺数下的稳定并行流)+微加工技术(光刻/PDMS软光刻)",
+  "transfer_mechanism": "MEMS加工技术→微流道→集成泵/阀/混合器/检测器→片上实验室(Lab-on-a-Chip)",
+  "key_cross_disciplinary_insight": "物理尺度缩小不只是尺寸变小——表面力/体积力比例反转，扩散取代对流成为主要传质方式",
+  "verification_evidence": "微流控PCR、单细胞测序(Drop-seq/10x Genomics)、器官芯片",
+  "impact": "精准医疗、即时诊断(POCT)、单细胞组学革命",
+  "cross_discipline_type": "技术融合(MEMS+微流体+生物化学)"
+}

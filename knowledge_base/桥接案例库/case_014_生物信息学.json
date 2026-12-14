@@ -1,0 +1,17 @@
+{
+  "id": "CASE-014",
+  "title": "生物信息学(BLAST序列比对)",
+  "year": 1990,
+  "from_fields": [
+    "CS",
+    "动态规划算法"
+  ],
+  "to_field": "分子生物学/基因组学",
+  "problem": "如何在大规模数据库中快速找到与查询序列相似的DNA/蛋白质序列？",
+  "source_discovery": "Needleman-Wunsch(1970)全局比对→Smith-Waterman(1981)局部比对→动态规划O(mn)",
+  "transfer_mechanism": "Altschul et al.(1990)提出了BLAST启发式算法：将精确匹配(seeds)+扩展策略结合，在保持统计敏感性的同时加速100-1000倍",
+  "key_cross_disciplinary_insight": "序列比对=字符串编辑距离的生物学特定实例；启发式加速策略来自信息检索",
+  "verification_evidence": "BLAST是生物学史上被引用最多的论文之一(Altschul 1990 JMB >80,000 citations)",
+  "impact": "基因组学的基础工具，人类基因组计划的核心依赖",
+  "cross_discipline_type": "算法迁移(从字符串算法到生物信息学)"
+}

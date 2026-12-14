@@ -1,0 +1,17 @@
+{
+  "id": "CASE-015",
+  "title": "压缩感知与快速MRI",
+  "year": 2006,
+  "from_fields": [
+    "应用数学",
+    "信号处理"
+  ],
+  "to_field": "医学影像/放射学",
+  "problem": "如何大幅缩短MRI扫描时间（减轻患者痛苦+降低成本）？",
+  "source_discovery": "Candes & Tao(2006)和Donoho(2006)证明：如果信号在某变换域稀疏，可以远低于奈奎斯特采样率的采样完美重建原信号",
+  "transfer_mechanism": "MRI图像的稀疏性(小波域/梯度域)→随机采样K空间→非线性重建→扫描时间缩短到1/3-1/10",
+  "key_cross_disciplinary_insight": "信息的稀疏性而不是绝对数量决定了可压缩性——MRI恰好是高度稀疏的信号",
+  "verification_evidence": "FDA批准了压缩感知MRI序列，已在全球数万台MRI扫描仪上商用",
+  "impact": "MRI检查时间从40分钟缩短到5分钟，儿科MRI不再需要镇静麻醉",
+  "cross_discipline_type": "数学突破→医学工程(从稀疏表示理论到成像系统)"
+}

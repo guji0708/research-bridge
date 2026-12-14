@@ -1,0 +1,17 @@
+{
+  "id": "CASE-001",
+  "title": "CRISPR-Cas9基因编辑技术",
+  "year": 2012,
+  "from_fields": [
+    "微生物学",
+    "原核生物免疫学"
+  ],
+  "to_field": "分子生物学/基因工程",
+  "problem": "如何实现对真核生物基因组的精准定点编辑？",
+  "source_discovery": "原核生物CRISPR系统利用Cas蛋白+guide RNA识别并剪切外来病毒DNA",
+  "transfer_mechanism": "将原核系统的Cas9蛋白移植到真核细胞中，用人工设计sgRNA替代原系统的crRNA引导Cas9到目标基因组位点",
+  "key_cross_disciplinary_insight": "免疫系统对非我的识别本质上是一种序列匹配问题，这个问题的解法(RNA引导+核酸酶)可以被移植到完全不同的生物场景",
+  "verification_evidence": "Jinek et al. 2012 Science — Cas9在体外验证可编程DNA切割",
+  "impact": "诺贝尔化学奖2020，基因治疗的革命性突破",
+  "cross_discipline_type": "机制迁移(从原核防御到真核编辑)"
+}

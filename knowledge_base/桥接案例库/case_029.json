@@ -1,0 +1,26 @@
+{
+  "id": "case_029",
+  "title": "结构DNA纳米技术 — 从Watson-Crick碱基对到纳米机器人",
+  "from_fields": [
+    "结构生物学",
+    "DNA化学"
+  ],
+  "to_field": "纳米制造/药物递送",
+  "problem": "如何以原子精度自组装三维纳米结构？",
+  "source_discovery": "Seeman(1982)提出DNA Holliday junction可编程。Rothemund(2006)的DNA折纸术(DNA Origami)实现任意二维图案。Douglas(2012)扩展到三维。",
+  "key_cross_disciplinary_insight": "DNA碱基对的序列特异性结合=纳米精度的'智能乐高'——一组互补链像拉链一样精确配对。设计scaffold+数百条staple链→折叠成预设三维结构。",
+  "transfer_mechanism": "分子生物学→纳米制造：DNA Origami→药物纳米载体(逻辑门控释放)→生物传感平台→纳米机器人(动态DNA walker)。",
+  "impact": "DNA纳米机器人进入临床试验(免疫治疗)。DNA纳米孔测序(Oxford Nanopore)。DNA折纸疫苗平台(Irvine组)。",
+  "lessons": "生命体的信息分子(DNA)同时也是最精密的纳米制造材料——'材料即信息'的终极范式。",
+  "key_papers": [
+    "Rothemund Nature 2006",
+    "Douglas Nature 2009",
+    "Li Nat Mater 2018(DNA nanorobot)"
+  ],
+  "tags": [
+    "DNA折纸",
+    "纳米技术",
+    "药物递送",
+    "自组装"
+  ]
+}

@@ -1,0 +1,11 @@
+{"id": "MAP-060", "src_term": "能带结构", "src_field": "凝聚态物理/材料科学", "target_term": "能级密度", "target_field": "催化化学", "relation": "概念类比", "confidence": 0.85, "explanation": "固体能带理论中的态密度DOS = 催化中的活性位点能级分布，都决定反应/传输效率"}
+{"id": "MAP-061", "src_term": "缺陷工程", "src_field": "材料科学", "target_term": "掺杂调控", "target_field": "半导体物理", "relation": "机制同源", "confidence": 0.92, "explanation": "材料缺陷(空位/间隙/替换)=半导体掺杂(B/P)，都是通过引入杂质调控电/光/磁性能"}
+{"id": "MAP-062", "src_term": "晶界", "src_field": "材料科学", "target_term": "界面态", "target_field": "半导体器件", "relation": "结构类比", "confidence": 0.83, "explanation": "多晶材料晶界=MOSFET栅介质界面态，都引入局域态和散射中心"}
+{"id": "MAP-063", "src_term": "相变", "src_field": "热力学/材料科学", "target_term": "跃迁", "target_field": "量子化学", "relation": "数学同源", "confidence": 0.81, "explanation": "一级/二级相变(Landau理论)=量子跃迁(Fermi黄金规则)，都用序参量描述突变"}
+{"id": "MAP-064", "src_term": "熵", "src_field": "热力学", "target_term": "信息熵", "target_field": "信息论", "relation": "概念来源", "confidence": 0.95, "explanation": "Shannon信息熵=热力学熵的统计诠释，Boltzmann H定理→Shannon H函数"}
+{"id": "MAP-065", "src_term": "催化循环", "src_field": "催化化学", "target_term": "催化循环", "target_field": "酶学", "relation": "概念同构", "confidence": 0.93, "explanation": "非均相催化循环(吸附→反应→脱附)=酶催化循环(E+S→ES→E+P)"}
+{"id": "MAP-066", "src_term": "光电转换", "src_field": "光伏/材料", "target_term": "光合作用", "target_field": "植物生理学", "relation": "功能类比", "confidence": 0.79, "explanation": "PN结光伏效应=光合作用光系统II，都是光子→电子→化学能转换"}
+{"id": "MAP-067", "src_term": "超导能隙", "src_field": "凝聚态物理", "target_term": "HOMO-LUMO gap", "target_field": "有机化学", "relation": "概念类比", "confidence": 0.78, "explanation": "BCS超导能隙=分子前线轨道能隙，都决定体系的电子激发阈值"}
+{"id": "MAP-068", "src_term": "扩散", "src_field": "物理/材料", "target_term": "渗透", "target_field": "药学", "relation": "机制同源", "confidence": 0.87, "explanation": "Fick扩散定律=药物透皮吸收(Fick第一定律)，同一方程描述不同体系"}
+{"id": "MAP-069", "src_term": "微结构", "src_field": "材料科学", "target_term": "组织病理", "target_field": "病理学", "relation": "方法论类比", "confidence": 0.76, "explanation": "SEM/TEM观察材料微观组织=H&E染色观察组织病理形态，图像分析管线高度相似"}
+{"id": "MAP-070", "src_term": "疲劳寿命", "src_field": "机械工程/材料", "target_term": "预后生存分析", "target_field": "肿瘤学/医学统计", "relation": "方法论类比", "confidence": 0.82, "explanation": "S-N曲线疲劳寿命预测=Kaplan-Meier生存曲线，Weibull分布→Cox比例风险模型"}

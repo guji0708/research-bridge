@@ -1,0 +1,16 @@
+{
+  "id": "CASE-019",
+  "title": "深度学习在药物发现中的应用",
+  "year": 2010,
+  "from_fields": [
+    "CS/AI"
+  ],
+  "to_field": "药理学/药物化学",
+  "problem": "传统药物发现周期长(10-15年)、成本高(20亿美元+)、失败率高(90%)",
+  "source_discovery": "深度学习的分子表征(图神经网络/SMILES Transformer)+生成模型(VAE/GAN/扩散模型)",
+  "transfer_mechanism": "分子性质预测(ADMET)→虚拟筛选→从头分子生成→逆合成路线规划→临床试验预测",
+  "key_cross_disciplinary_insight": "药物发现每一步都可以转化为机器学习问题：性质预测=回归、筛选=排序、设计=生成",
+  "verification_evidence": "首款AI设计的药物进入临床试验(Insilico Medicine, 2020, 46天从靶点到候选分子vs传统3-5年)",
+  "impact": "药物研发管线加速10倍，罕见病的AI药物发现",
+  "cross_discipline_type": "全流程渗透(AI贯穿药物发现整个价值链)"
+}

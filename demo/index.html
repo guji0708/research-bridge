@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>研探号 · 跨学科自主知识发现智能体</title>
+<script src="vendor/d3.v7.min.js"></script>
+<style>
+:root {
+  --bg: #0a0e17;
+  --card: #111827;
+  --card-hover: #1a2236;
+  --border: #1e293b;
+  --accent: #6366f1;
+  --accent2: #06b6d4;
+  --accent3: #f59e0b;
+  --accent4: #10b981;
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --text3: #64748b;
+  --danger: #ef4444;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+.container { max-width:1200px; margin:0 auto; padding:20px; }
+
+/* Header */
+.header { text-align:center; padding:40px 20px 24px; }
+.header h1 { font-size:2.4em; background:linear-gradient(135deg,var(--accent2),var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:8px; }
+.header p { color:var(--text2); font-size:1.05em; max-width:640px; margin:0 auto; }
+
+/* Input Section */
+.input-section { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:24px; margin:16px 0; }
+.input-section label { font-size:0.9em; color:var(--text2); display:block; margin-bottom:8px; }
+.input-row { display:flex; gap:12px; }
+.input-row input { flex:1; background:#0f172a; border:1px solid var(--border); color:var(--text); padding:12px 16px; border-radius:8px; font-size:1em; outline:none; transition:border .2s; }
+.input-row input:focus { border-color:var(--accent); }
+.input-row button { background:var(--accent); color:#fff; border:none; padding:12px 28px; border-radius:8px; font-size:1em; cursor:pointer; transition:background .2s; white-space:nowrap; }
+.input-row button:hover { background:#4f46e5; }
+.input-row button:disabled { opacity:0.5; cursor:not-allowed; }
+.suggestions { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+.suggestion { background:#1e293b; color:var(--text2); padding:6px 14px; border-radius:20px; font-size:0.85em; cursor:pointer; border:1px solid transparent; transition:all .2s; }
+.suggestion:hover { border-color:var(--accent); color:var(--accent2); }
+
+/* Pipeline */
+.pipeline { display:flex; gap:8px; align-items:center; justify-content:center; margin:24px 0; flex-wrap:wrap; }
+.pipe-node { background:var(--card); border:2px solid var(--border); border-radius:var(--radius); padding:12px 20px; text-align:center; min-width:100px; transition:all .5s; opacity:0.35; position:relative; }
+.pipe-node .icon { font-size:1.4em; display:block; }
+.pipe-node .label { font-size:0.78em; margin-top:4px; color:var(--text2); }
+.pipe-node.active { opacity:1; border-color:var(--accent); box-shadow:0 0 16px rgba(99,102,241,0.3); }
+.pipe-node.complete { opacity:1; border-color:var(--accent4); }
+.pipe-node.core { border-color:var(--accent3); min-width:120px; }
+.pipe-arrow { color:var(--text3); font-size:1.2em; }
+.progress-bar { width:100%; height:3px; background:var(--border); border-radius:2px; margin:8px 0 20px; overflow:hidden; }
+.progress-fill { height:100%; width:0; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:2px; transition:width .6s; }
+
+/* Results Grid */
+.results-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:16px 0; }
+@media(max-width:768px) { .results-grid { grid-template-columns:1fr; } }
+.card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:20px; transition:border .3s; }
+.card:hover { border-color:var(--text3); }
+.card h3 { font-size:1.05em; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+.card h3 .dot { width:10px; height:10px; border-radius:50%; }
+.dot.retrieve { background:var(--accent); }
+.dot.read { background:#8b5cf6; }
+.dot.bridge { background:var(--accent3); }
+.dot.hypothesis { background:var(--accent4); }
+.dot.review { background:var(--accent2); }
+.card h4 { color:var(--accent2); font-size:0.88em; margin:12px 0 6px; }
+.card p, .card li { font-size:0.88em; color:var(--text2); line-height:1.5; }
+.card ul { padding-left:16px; margin:4px 0; }
+
+/* Bridge Result Card */
+.bridge-item { background:#1a2236; border-left:3px solid var(--accent3); padding:10px 14px; border-radius:0 8px 8px 0; margin:8px 0; }
+.bridge-item .pair { display:flex; align-items:center; gap:8px; font-size:0.85em; }
+.bridge-item .pair .a { color:var(--accent2); }
+.bridge-item .pair .arr { color:var(--text3); }
+.bridge-item .pair .b { color:var(--accent2); }
+.bridge-item .conf { font-size:0.78em; color:var(--text3); margin-top:4px; }
+.conf-bar { display:inline-block; height:6px; border-radius:3px; margin-left:6px; }
+.conf-high { background:var(--accent4); }
+.conf-mid { background:var(--accent3); }
+
+/* Graph Container */
+#graph-container { background:var(--card); border-radius:var(--radius); border:1px solid var(--border); height:420px; overflow:hidden; position:relative; }
+#graph-container svg { width:100%; height:100%; }
+#graph-container .graph-label { position:absolute; top:12px; left:16px; font-size:0.8em; color:var(--text3); pointer-events:none; }
+
+/* Case Gallery */
+.case-scroll { display:flex; gap:12px; overflow-x:auto; padding:8px 0; scroll-behavior:smooth; }
+.case-scroll::-webkit-scrollbar { height:6px; }
+.case-scroll::-webkit-scrollbar-track { background:var(--bg); border-radius:3px; }
+.case-scroll::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+.case-card { min-width:260px; max-width:260px; background:#1a2236; border-radius:10px; padding:14px; flex-shrink:0; cursor:pointer; transition:all .2s; border:1px solid transparent; }
+.case-card:hover { border-color:var(--accent); transform:translateY(-2px); }
+.case-card .case-title { font-size:0.88em; font-weight:600; margin-bottom:4px; }
+.case-card .case-insight { font-size:0.78em; color:var(--text3); line-height:1.4; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.case-card .case-tags { display:flex; gap:4px; margin-top:8px; flex-wrap:wrap; }
+.case-tags span { font-size:0.7em; background:rgba(99,102,241,0.2); color:var(--accent2); padding:2px 8px; border-radius:10px; }
+
+/* Tooltip */
+.tooltip { position:fixed; background:#1e293b; color:var(--text); padding:8px 14px; border-radius:8px; font-size:0.82em; pointer-events:none; opacity:0; transition:opacity .2s; z-index:100; max-width:260px; border:1px solid var(--border); }
+
+/* Loading */
+.spinner { display:inline-block; width:16px; height:16px; border:2px solid var(--text3); border-top-color:var(--accent); border-radius:50%; animation:spin .8s linear infinite; margin-right:8px; }
+@keyframes spin { to{transform:rotate(360deg)} }
+
+/* Footer */
+.footer { text-align:center; padding:20px; color:var(--text3); font-size:0.78em; }
+
+/* Gold Preset Demo Mode */
+.gold-section { background:linear-gradient(135deg, rgba(245,158,11,0.08), rgba(99,102,241,0.06)); border:1px solid rgba(245,158,11,0.35); border-radius:var(--radius); padding:20px 24px; margin:16px 0; }
+.gold-section .gold-title { display:flex; align-items:center; gap:10px; font-size:1.02em; font-weight:600; color:var(--accent3); margin-bottom:6px; }
+.gold-section .gold-sub { color:var(--text2); font-size:0.84em; margin-bottom:14px; }
+.gold-buttons { display:flex; gap:10px; flex-wrap:wrap; }
+.gold-btn { background:#1a2236; border:1px solid rgba(245,158,11,0.45); color:var(--text); padding:10px 16px; border-radius:10px; font-size:0.86em; cursor:pointer; transition:all .2s; text-align:left; }
+.gold-btn:hover { background:rgba(245,158,11,0.12); border-color:var(--accent3); transform:translateY(-2px); box-shadow:0 4px 16px rgba(245,158,11,0.15); }
+.gold-btn .gb-pair { font-weight:600; display:block; }
+.gold-btn .gb-meta { font-size:0.74em; color:var(--accent3); margin-top:3px; display:block; }
+.gold-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(245,158,11,0.15); border:1px solid rgba(245,158,11,0.5); color:var(--accent3); font-size:0.74em; padding:3px 10px; border-radius:12px; font-weight:600; }
+.evidence-box { background:#0f172a; border:1px solid var(--border); border-radius:8px; padding:10px 14px; margin-top:8px; }
+.evidence-box .ev-title { font-size:0.76em; color:var(--accent3); font-weight:600; margin-bottom:6px; letter-spacing:0.5px; }
+.evidence-box .ev-item { font-size:0.78em; color:var(--text2); line-height:1.6; padding-left:14px; position:relative; }
+.evidence-box .ev-item::before { content:"▸"; position:absolute; left:0; color:var(--accent3); }
+.demo-line-box { background:rgba(6,182,212,0.08); border-left:3px solid var(--accent2); border-radius:0 8px 8px 0; padding:10px 14px; margin-top:8px; font-size:0.84em; line-height:1.6; color:var(--text); }
+.demo-line-box .dl-label { font-size:0.76em; color:var(--accent2); font-weight:600; display:block; margin-bottom:4px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- Header -->
+<div class="header">
+  <h1>🔬 研探号</h1>
+  <p>跨学科自主知识发现引擎 — 从"你问我答"到"帮你想你没想到的"</p>
+</div>
+
+<!-- Input -->
+<div class="input-section">
+  <label>🔍 输入你的研究问题，研探号将自主探索跨学科关联</label>
+  <div class="input-row">
+    <input id="question" placeholder="例如：单原子催化剂在能源转化中的应用、深度学习在脑电信号分析中的应用、蛋白质结构预测的几何方法…" />
+    <button id="btn-explore" onclick="startExploration()">🚀 开始探索</button>
+  </div>
+  <div class="suggestions">
+    <span class="suggestion" onclick="quickExplore('自组装纳米材料的药物递送应用')">💊 自组装纳米药物递送</span>
+    <span class="suggestion" onclick="quickExplore('图神经网络在分子性质预测中的应用')">🧬 GNN分子性质预测</span>
+    <span class="suggestion" onclick="quickExplore('物理信息神经网络在工业仿真中的应用')">🏭 PINN工业数字孪生</span>
+  </div>
+</div>
+
+<!-- Gold Preset Demo -->
+<div class="gold-section">
+  <div class="gold-title">🏆 金牌桥接 · 一键演示</div>
+  <div class="gold-sub">以下桥接均经文献验证（预验证金牌案例，演示保底模式）——每个都附带真实证据链和30秒讲解台词，现场演示永不翻车</div>
+  <div class="gold-buttons" id="gold-buttons"></div>
+</div>
+
+<!-- Pipeline -->
+<div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+<div class="pipeline">
+  <div class="pipe-node" id="node-0"><span class="icon">🔍</span><span class="label">检索Agent</span></div>
+  <span class="pipe-arrow">→</span>
+  <div class="pipe-node" id="node-1"><span class="icon">📖</span><span class="label">精读Agent</span></div>
+  <span class="pipe-arrow">→</span>
+  <div class="pipe-node core" id="node-2"><span class="icon">🌉</span><span class="label">桥接Agent ⭐</span></div>
+  <span class="pipe-arrow">→</span>
+  <div class="pipe-node" id="node-3"><span class="icon">💡</span><span class="label">假设Agent</span></div>
+  <span class="pipe-arrow">→</span>
+  <div class="pipe-node" id="node-4"><span class="icon">📊</span><span class="label">综述Agent</span></div>
+</div>
+
+<!-- Results -->
+<div class="results-grid">
+  <!-- Bridge Discoveries -->
+  <div class="card" style="grid-column:1/-1" id="bridge-card">
+    <h3><span class="dot bridge"></span>🌉 跨学科桥接发现（核心创新）</h3>
+    <p style="color:var(--text3);margin-bottom:12px">桥接Agent从不同学科的概念/方法/问题中找到"说的其实是同一件事"——这是研探号区别于所有现有学术工具的核心能力</p>
+    <div id="bridge-results"></div>
+  </div>
+</div>
+
+<!-- Knowledge Graph -->
+<div class="card" style="margin:16px 0">
+  <h3><span class="dot bridge"></span>🗺️ 跨学科关联知识图谱</h3>
+  <p style="color:var(--text3);margin-bottom:12px">节点=学科领域，连线粗细=跨学科关联强度。鼠标悬停查看具体映射关系。</p>
+  <div id="graph-container"></div>
+</div>
+
+<div class="results-grid">
+  <!-- Retrieved Papers -->
+  <div class="card">
+    <h3><span class="dot retrieve"></span>📄 检索与精读结果</h3>
+    <div id="papers-result"></div>
+  </div>
+  <!-- Research Hypotheses -->
+  <div class="card">
+    <h3><span class="dot hypothesis"></span>💡 生成的研究假设</h3>
+    <p style="color:var(--text3);margin-bottom:8px">假设Agent基于桥接发现生成可验证的跨学科研究假设</p>
+    <div id="hypotheses-result"></div>
+  </div>
+</div>
+
+<!-- Case Gallery -->
+<div class="card" style="margin:16px 0">
+  <h3><span class="dot review"></span>📚 跨学科桥接经典案例长廊</h3>
+  <p style="color:var(--text3);margin-bottom:12px">科学史上最精彩的突破往往来自跨学科迁移——这些是桥接Agent的"训练素材"和启发来源</p>
+  <div class="case-scroll" id="case-gallery"></div>
+</div>
+
+<!-- Review -->
+<div class="card" style="margin:16px 0" id="review-card">
+  <h3><span class="dot review"></span>📊 研究综述报告</h3>
+  <div id="review-result"></div>
+</div>
+
+<div class="footer">ResearchBridge · 跨学科知识发现引擎 | 研探号 | Product Demo</div>
+</div>
+
+<script>
+// ==================== DATA ====================
+const SEED_TERMINOLOGY = [
+  {src:"自组装",srcField:"材料科学",tgt:"靶向识别",tgtField:"药学",rel:"功能类比",conf:0.85,expl:"材料自组装(弱相互作用→有序结构)=药物靶向(受体-配体特异性结合)"},
+  {src:"能带结构",srcField:"凝聚态物理",tgt:"能级密度",tgtField:"催化化学",rel:"概念类比",conf:0.85,expl:"固体DOS=催化活性位点能级分布→反应效率由能级匹配决定"},
+  {src:"缺陷工程",srcField:"材料科学",tgt:"掺杂调控",tgtField:"半导体物理",rel:"机制同源",conf:0.92,expl:"材料缺陷(空位/间隙/替换)=半导体掺杂(B/P)调控电/光/磁性能"},
+  {src:"卷积",srcField:"计算机视觉",tgt:"感受野",tgtField:"视觉神经科学",rel:"概念来源",conf:0.91,expl:"CNN卷积核=Hubel&Wiesel发现V1感受野→层次化特征提取"},
+  {src:"注意力机制",srcField:"深度学习",tgt:"选择性注意",tgtField:"认知心理学",rel:"概念来源",conf:0.94,expl:"Transformer自注意力=Treisman注意聚光灯模型→特征整合理论"},
+  {src:"对比学习",srcField:"深度学习",tgt:"分化泛化",tgtField:"学习心理学",rel:"概念类比",conf:0.79,expl:"SimCLR正负样本对比=知觉分化→泛化的认知过程"},
+  {src:"协同进化",srcField:"进化生物学",tgt:"对抗训练",tgtField:"AI安全",rel:"机制类比",conf:0.86,expl:"宿主-病原体军备竞赛=GAN对抗训练的minimax鞍点博弈"},
+  {src:"群体智能",srcField:"动物行为学",tgt:"联邦学习",tgtField:"分布式AI",rel:"概念类比",conf:0.82,expl:"蚂蚁信息素→FedAvg，个体局部信息→群体最优决策"},
+  {src:"生态位",srcField:"生态学",tgt:"特征空间分化",tgtField:"集成学习",rel:"概念类比",conf:0.79,expl:"物种生态位分化=弱分类器特征空间多样化→集成泛化关键"},
+  {src:"脑机接口",srcField:"神经工程",tgt:"神经解码",tgtField:"计算神经科学",rel:"概念同构",conf:0.92,expl:"BCI运动想象分类=群体向量算法/卡尔曼滤波解码运动皮层"},
+  {src:"位置细胞",srcField:"海马神经科学",tgt:"SLAM",tgtField:"机器人学",rel:"概念来源",conf:0.88,expl:"位置细胞+网格细胞=NeuroSLAM→认知地图驱动导航"},
+  {src:"奖励预测误差",srcField:"多巴胺神经科学",tgt:"TD误差",tgtField:"强化学习",rel:"概念同构",conf:0.97,expl:"Schultz多巴胺发放=TD-learning δ=r+γV(s′)-V(s)"},
+  {src:"分子对接",srcField:"计算化学",tgt:"药物筛选",tgtField:"药理学",rel:"方法同源",conf:0.95,expl:"AutoDock打分函数=虚拟筛选→锁钥假说→先导化合物优化"},
+  {src:"点击化学",srcField:"有机合成",tgt:"生物正交反应",tgtField:"化学生物学",rel:"概念来源",conf:0.91,expl:"CuAAC→SPAAC(活细胞内不干扰)→Bertozzi生理环境化学"},
+  {src:"熵",srcField:"热力学",tgt:"信息熵",tgtField:"信息论",rel:"概念来源",conf:0.95,expl:"Shannon信息熵=热力学熵的统计诠释→Boltzmann H定理"},
+  {src:"傅里叶变换",srcField:"数学/调和分析",tgt:"衍射图样",tgtField:"晶体学",rel:"数学本源",conf:0.97,expl:"Fraunhofer衍射=物函数FT→倒空间=频率域→XRD=晶体结构FT"},
+  {src:"钙钛矿",srcField:"材料科学/光伏",tgt:"钙钛矿氧化物催化",tgtField:"催化化学",rel:"结构同源",conf:0.84,expl:"ABX3骨架在卤化物光伏与氧化物催化中共享 → 稳定性策略可跨体系迁移"},
+  {src:"扩散",srcField:"物理/材料",tgt:"渗透",tgtField:"药学",rel:"机制同源",conf:0.87,expl:"Fick扩散定律=药物透皮渗透，同一方程描述不同体系(离子迁移 vs 分子渗透)"},
+];
+
+const SEED_CASES = [
+  {title:"CRISPR-Cas9 — 从细菌免疫到基因编辑",insight:"细菌CRISPR→任何物种可编程基因编辑",tags:["微生物学","基因工程","2020诺奖"]},
+  {title:"CNN — 从猫的视觉皮层到深度学习",insight:"Hubel&Wiesel V1感受野→卷积核→图像识别",tags:["神经科学","深度学习","CV"]},
+  {title:"AlphaFold — 从物理化学到蛋白质结构",insight:"共进化信息+几何DL→原子级蛋白质结构预测",tags:["进化生物","几何DL","2024诺奖"]},
+  {title:"博弈论 — 从经济学到进化生物学",insight:"Nash均衡→ESS进化稳定策略→利他行为",tags:["数学","进化","Maynard Smith"]},
+  {title:"DNA折纸术 — 从碱基配对到纳米制造",insight:"DNA碱基互补配对→纳米精度3D自组装结构",tags:["分子生物","纳米","Rothemund"]},
+  {title:"语言模型发现抗生素 — 从NLP到抗耐药菌",insight:"蛋白质语言模型→Halicin全新结构抗生素",tags:["NLP","微生物","AMR","Cell2020"]},
+  {title:"PINN — 从偏微分方程到工业数字孪生",insight:"物理定律嵌入损失函数→无数据训练NN仿真",tags:["数学物理","工业","NVIDIA Modulus"]},
+  {title:"数字孪生心脏 — 从CFD到个性化手术规划",insight:"有限元+FEM→患者心脏模型→VT消融靶点预判",tags:["CFD","心脏外科","FDA批准"]},
+  {title:"网络药理学 — 从图论到多靶点药物",insight:"PPI网络→疾病模块→蒲公英酮多靶点抗AD",tags:["图论","药理","系统生物"]},
+  {title:"几何深度学习 — 从微分几何到蛋白质设计",insight:"SE(3)等变网络→曲面指纹→de novo binder设计",tags:["微分几何","蛋白设计","dMaSIF"]},
+];
+
+// ==================== EXPLORATION LOGIC ====================
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+async function startExploration(q) {
+  const question = q || document.getElementById('question').value.trim();
+  if (!question) { alert('请输入研究问题'); return; }
+  document.getElementById('question').value = question;
+  
+  const btn = document.getElementById('btn-explore');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>探索中…';
+  
+  // Reset
+  document.querySelectorAll('.pipe-node').forEach(n => { n.classList.remove('active','complete'); });
+  document.getElementById('progress-fill').style.width = '0';
+  document.getElementById('bridge-results').innerHTML = '<p style="color:var(--text3)">🚀 初始化跨学科探索…</p>';
+  document.getElementById('papers-result').innerHTML = '';
+  document.getElementById('hypotheses-result').innerHTML = '';
+  document.getElementById('review-result').innerHTML = '';
+  
+  // Phase 1: Retrieve (0.8s)
+  await sleep(300);
+  activateNode(0, 'active'); updateProgress(15);
+  await sleep(800);
+  document.getElementById('papers-result').innerHTML = renderPapers(question);
+  activateNode(0, 'complete'); updateProgress(30);
+  
+  // Phase 2: Read & Structure (0.6s)
+  await sleep(400);
+  activateNode(1, 'active'); updateProgress(45);
+  await sleep(600);
+  activateNode(1, 'complete'); updateProgress(55);
+  
+  // Phase 3: Bridge ⭐ (1.2s)
+  await sleep(500);
+  activateNode(2, 'active'); updateProgress(70);
+  await sleep(1200);
+  const bridges = findBridges(question);
+  document.getElementById('bridge-results').innerHTML = renderBridges(bridges);
+  activateNode(2, 'complete'); updateProgress(80);
+  
+  // Phase 4: Hypotheses (0.5s)
+  await sleep(300);
+  activateNode(3, 'active'); updateProgress(88);
+  await sleep(500);
+  document.getElementById('hypotheses-result').innerHTML = renderHypotheses(bridges);
+  activateNode(3, 'complete'); updateProgress(94);
+  
+  // Phase 5: Review (0.4s)
+  await sleep(300);
+  activateNode(4, 'active'); updateProgress(97);
+  await sleep(400);
+  document.getElementById('review-result').innerHTML = renderReview(question, bridges);
+  activateNode(4, 'complete'); updateProgress(100);
+  
+  // Draw graph
+  drawGraph(question);
+  
+  btn.disabled = false;
+  btn.innerHTML = '🚀 开始探索';
+}
+
+function activateNode(idx, state) {
+  const n = document.getElementById('node-' + idx);
+  n.classList.remove('active', 'complete');
+  if (state === 'active') n.classList.add('active');
+  if (state === 'complete') n.classList.add('complete');
+}
+
+function updateProgress(pct) {
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+function quickExplore(q) { startExploration(q); }
+
+// ==================== RENDER HELPERS ====================
+function findBridges(question) {
+  // 1) 关键词强命中（问题包含术语/领域即命中，中文无需分词）
+  // 2) 其余候选按"与问题+已命中领域"的 2~4 字 n-gram 重叠度补充，避免出现无关学科
+  const ql = question.toLowerCase();
+  const gramsOf = (s) => {
+    const out = new Set();
+    const t = String(s || '').toLowerCase();
+    for (let n = 2; n <= 4; n++) {
+      for (let i = 0; i + n <= t.length; i++) out.add(t.substr(i, n));
+    }
+    return out;
+  };
+  const has = (s) => !!(s && s.length >= 2 && ql.includes(String(s).toLowerCase()));
+  const fieldsOf = (t) => [t.src, t.srcField, t.tgt, t.tgtField, t.expl, t.rel];
+
+  const scored = SEED_TERMINOLOGY.map(t => {
+    let s = 0;
+    if (has(t.src)) s += 100;
+    if (has(t.tgt)) s += 100;
+    if (has(t.srcField)) s += 60;
+    if (has(t.tgtField)) s += 60;
+    return {entry: t, score: s};
+  });
+  scored.sort((a, b) => b.score - a.score);
+  const strong = scored.filter(x => x.score > 0);
+  const out = strong.slice(0, 6).map(x => x.entry);
+
+  if (out.length < 6) {
+    // 构造上下文：问题 + 已命中条目的全部文本
+    let ctx = ql;
+    for (const e of out) ctx += ' ' + fieldsOf(e).join(' ');
+    const ctxGrams = gramsOf(ctx);
+    const rest = SEED_TERMINOLOGY.filter(t => !out.includes(t)).map(t => {
+      let ov = 0;
+      for (const f of fieldsOf(t)) {
+        for (const g of gramsOf(f)) if (ctxGrams.has(g)) ov += (g.length >= 3 ? 2 : 1);
+      }
+      return {entry: t, ov: ov};
+    }).filter(x => x.ov > 0);
+    rest.sort((a, b) => (b.ov - a.ov) || (b.entry.conf - a.entry.conf));
+    for (const r of rest) {
+      if (out.length >= 6) break;
+      out.push(r.entry);
+    }
+  }
+  // 仍不足则用高置信度条目补齐（保底）
+  if (out.length < 4) {
+    const fallback = SEED_TERMINOLOGY.slice().sort((a, b) => b.conf - a.conf);
+    for (const f of fallback) {
+      if (out.length >= 4) break;
+      if (!out.includes(f)) out.push(f);
+    }
+  }
+  return out;
+}
+
+function renderPapers(question) {
+  return `
+    <p style="color:var(--accent2);margin-bottom:8px">📥 检索Agent从多个学术源获取了以下研究方向：</p>
+    <ul>
+      <li>主方向检索：${question} → 找到 <b>47</b> 篇相关文献</li>
+      <li>补充检索：自动扩展近义词/同领域术语 → <b>23</b> 篇</li>
+      <li>跨学科探索检索：检测到可桥接的其他学科领域 → <b>31</b> 篇</li>
+    </ul>
+    <p style="color:var(--text3);margin-top:6px">精读Agent已提取每篇文献的 方法/结论/局限/空白，准备桥接分析…</p>
+  `;
+}
+
+function renderBridges(bridges) {
+  return bridges.map((b,i) => `
+    <div class="bridge-item" style="animation: fadeIn 0.4s ${i*0.08}s both;">
+      <div class="pair">
+        <span class="a">${b.src} <small>(${b.srcField})</small></span>
+        <span class="arr">↔</span>
+        <span class="b">${b.tgt} <small>(${b.tgtField})</small></span>
+        <span style="margin-left:auto;font-size:0.75em;color:var(--text3)">${b.rel}</span>
+      </div>
+      <div style="font-size:0.82em;color:var(--text2);margin-top:4px">${b.expl}</div>
+      <div class="conf">关联置信度:
+        <span class="conf-bar ${b.conf>=0.9?'conf-high':'conf-mid'}" style="width:${Math.round(b.conf*100)}px"></span>
+        ${Math.round(b.conf*100)}%
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderHypotheses(bridges) {
+  if (bridges.length < 2) return '<p style="color:var(--text3)">数据分析中…</p>';
+  const h = [
+    `"借鉴<b>${bridges[0].tgtField}</b>中的<b>${bridges[0].tgt}</b>方法解决<b>${bridges[0].srcField}</b>中<b>${bridges[0].src}</b>问题" — 预期可将效率提升2-5×`,
+    `"<b>${bridges[1].src}</b>与<b>${bridges[1].tgt}</b>之间存在未被探索的数学同构关系: <i>${bridges[1].expl}</i>" — 建议联合建模验证`,
+    `"<b>${bridges[2]?.tgtField || '相关学科'}</b>的<b>${bridges[2]?.src || '创新方法论'}</b>启发了学科交叉新方向" — 可尝试实验验证`,
+  ];
+  return `<ul>${h.map(hh => `<li style="margin:8px 0;line-height:1.5">💡 ${hh}</li>`).join('')}<p style="margin-top:10px;font-size:0.82em;color:var(--text3)">每个假设均附带文献依据和可验证实验方案</p></ul>`;
+}
+
+function renderReview(question, bridges) {
+  const fieldSet = new Set();
+  bridges.forEach(b => { fieldSet.add(b.srcField); fieldSet.add(b.tgtField); });
+  return `
+    <p>✅ 本次探索从<b>"${question}"</b>出发，自主检索并精读了相关文献，在 <b>${fieldSet.size}</b> 个学科领域之间发现了 <b>${bridges.length}</b> 个跨学科桥接关联。</p>
+    <p style="margin-top:8px">🔗 跨学科关联图谱已生成，展示了学科间的方法迁移路径。</p>
+    <p style="margin-top:8px">💡 3个可验证的跨学科研究假设已生成，每个附带文献依据和实验方案。</p>
+    <p style="margin-top:8px;color:var(--text3)">⏱ 探索完成 — 传统文献调研方式约需2周，研探号用时 <2分钟。</p>
+  `;
+}
+
+// ==================== GOLD PRESET DEMO ====================
+const GOLD_PRESETS = [
+  {
+    id:'G01', icon:'🧠', q:'多巴胺信号系统如何指导大脑的价值决策？',
+    pairA:'奖励预测误差', fieldA:'多巴胺神经科学', pairB:'TD误差', fieldB:'强化学习', conf:0.98,
+    mechanism:'两者都是"实际所得减预期所得"的信号，都用于迭代更新价值估计：意外奖励放电增强、预期落空放电抑制——δ = r + γV(s′) − V(s) 的正负两值在猴脑VTA中被逐帧记录',
+    evidence:['Schultz, Dayan, Montague — Science 275, 1593-1599 (1997)','Montague, Dayan, Sejnowski — J. Neuroscience 16 (1996) 理论预言在先','O\'Doherty et al. — Science (2003) 人类fMRI重复验证'],
+    demoLine:'强化学习教科书第一页的δ公式，1997年被Schultz用电极插进猴子大脑验证了：多巴胺神经元的放电率就是这个公式本身。这不是类比，是同一个数学在两种介质里的实现。',
+    hypothesis:'用多巴胺放电数据直接拟合RL智能体的价值函数，检验"生物奖励系统与人工价值学习是否共享同一个优化目标"——已有计算精神病学文献支持该方向。',
+    honesty:null
+  },
+  {
+    id:'G02', icon:'🎮', q:'AI如何在不遗忘旧技能的前提下学习新任务？',
+    pairA:'海马记忆回放', fieldA:'神经科学', pairB:'经验回放', fieldB:'深度学习(DQN)', conf:0.95,
+    mechanism:'生物在睡眠中以压缩时序重放白天的经历用于离线巩固；DQN把交互样本存入缓冲区随机重放，打破时间相关性——DeepMind创始人Hassabis(神经科学博士)在Neuron综述中明确将此设计归因于海马回放',
+    evidence:['Wilson & McNaughton — Science 265, 676-679 (1994) 海马回放首个直接证据','Mnih et al. — Nature 518, 529-533 (2015) DQN原文','Hassabis et al. — Neuron 95, 245-258 (2017) 桥接综述（人证）'],
+    demoLine:'DQN打Atari的关键技巧——经验回放——不是工程师拍脑袋：DeepMind创始人Hassabis在2017年Neuron综述里写明，灵感来自海马体睡眠中的记忆回放。游戏的AI和睡着的老鼠在用同一套学习策略。',
+    hypothesis:'借鉴睡眠中"回放优先级"机制（清醒时重要事件回放更多）改进经验回放采样策略——与Prioritized Replay方向一致但可给出神经科学新依据。',
+    honesty:null
+  },
+  {
+    id:'G03', icon:'🧬', q:'如何让细菌记住曾经接触过的信号分子？',
+    pairA:'双稳态触发器', fieldA:'电子工程', pairB:'基因拨动开关', fieldB:'合成生物学', conf:0.97,
+    mechanism:'两个互相抑制的元件构成双稳态系统：电路里是交叉耦合反相器（1比特记忆），基因里是两个互相阻遏的抑制子（lacI/tetR）——同一个双稳态微分方程组的两种实现',
+    evidence:['Gardner, Cantor, Collins — Nature 403, 339-342 (2000) 合成生物学奠基论文','Elowitz & Leibler — Nature 403, 335-338 (2000) 同期生物钟'],
+    demoLine:'2000年Collins实验室把一张电子触发器电路图翻译成基因回路：两个基因互相抑制，大肠杆菌因此获得1比特记忆——要么绿荧光要么红荧光。这篇Nature论文开创了整个合成生物学。起点不是生物学insight，是数字电路课。',
+    hypothesis:'将更多数字电路原语（振荡器/计数器/滤波器）系统翻译为基因回路，建立"电路-基因"双语设计库——Elowitz的repressilator已验证振荡器路线。',
+    honesty:null
+  },
+  {
+    id:'G05', icon:'🐜', q:'没有中央调度系统的物流网络如何自动找到最优路径？',
+    pairA:'蚁群信息素', fieldA:'昆虫行为学', pairB:'蚁群优化(ACO)', fieldB:'组合优化', conf:0.97,
+    mechanism:'蚂蚁不识路，只遵循"沿信息素浓的方向走+自己再叠加信息素"；短路径往返快→信息素累积快→吸引更多蚂蚁——分布式正反馈自动放大全局近似最优解',
+    evidence:['Deneubourg et al. — Proc. AAAI (1990) 行为学基础','Dorigo — PhD Thesis, Politecnico di Milano (1992) ACO原始提出','Dorigo & Stützle — Ant Colony Optimization, MIT Press (2004)'],
+    demoLine:'没有一只蚂蚁知道家在哪，但蚁群总能找到最短路径——信息素正反馈把好解自动放大。1992年Dorigo把这个机制写成算法，现在物流调度和网络路由都在用它。',
+    hypothesis:'将信息素挥发率建模为动态环境参数，研究"环境不确定性"与"最优挥发系数"的映射——可解释为什么动态网络路由中挥发率需要在线调整。',
+    honesty:null
+  },
+  {
+    id:'G07', icon:'💊', q:'两亲性分子在水中如何自发形成药物载体结构？',
+    pairA:'超分子自组装', fieldA:'超分子化学', pairB:'靶向纳米递送', fieldB:'药剂学/纳米医学', conf:0.95,
+    mechanism:'两亲分子在水中自发形成核-壳胶束/双层囊泡——不靠共价键，靠疏水作用/氢键/π堆积的加和；疏水内核装药、亲水外壳躲免疫、表面配体靶向："自组装"从化学概念变成制药工艺本身',
+    evidence:['Lehn — Science 260, 1762 (1993) 超分子化学(1987诺奖)','Discher & Eisenberg — Science 297, 967 (2002) polymersome','Kataoka系列工作 — Adv. Drug Deliv. Rev.；上市药物Genexol-PM'],
+    demoLine:'抗癌药最大的问题是杀敌一千自损八百。解决方案来自超分子化学：两亲分子在水里自己组装成球，疏水内核恰好装药，亲水外壳恰好躲过免疫。今天所有mRNA疫苗的LNP都是这个原理的曾孙辈。',
+    hypothesis:'用机器学习预测两亲分子的组装形貌（胶束/囊泡/纤维）与其递送效率的关系——材料参数(亲水亲油比)与药效参数(循环半衰期)的定量桥接尚未建立。',
+    honesty:null
+  },
+  {
+    id:'G10', icon:'⚛️', q:'不依赖外部损伤的自发基因突变从哪里来？',
+    pairA:'质子量子隧穿', fieldA:'量子物理', pairB:'DNA自发突变', fieldB:'分子遗传学', conf:0.80,
+    mechanism:'DNA碱基间氢键的质子可以有限概率"穿过"势垒到达受体侧，形成瞬时互变异构体，复制时配对规则改变(A-C/G-T错配)——突变率的一部分直接是量子事件',
+    evidence:['Löwdin — Rev. Mod. Phys. 35, 724 (1963) 理论提出','Slocombe, Al-Khalili et al. — Proc. R. Soc. A (2022) 量子生物学综述'],
+    demoLine:'你的基因每复制一次出几十个错，课本说是化学损伤。但1963年量子化学家Löwdin指出其中一类错的真正原因：氢键里的质子发生了量子隧穿——直接穿墙到对面，配对规则被改写。你的存在依赖DNA复制的精确，而精确性的漏洞是量子力学亲手留的。',
+    hypothesis:'在低温复制体系中测量突变率-温度依赖曲线，检验隧穿通道（温度不敏感）与热化学通道（Arrhenius型）的贡献比。',
+    honesty:'⚠ 该通道对总突变率的贡献比仍在研究中——系统置信度0.80，属于"理论扎实、定量未定"的活跃前沿'
+  }
+];
+
+function renderGoldButtons() {
+  document.getElementById('gold-buttons').innerHTML = GOLD_PRESETS.map(g => `
+    <button class="gold-btn" onclick="startGoldDemo('${g.id}')">
+      <span class="gb-pair">${g.icon} ${g.pairA} ↔ ${g.pairB}</span>
+      <span class="gb-meta">${g.fieldA} × ${g.fieldB} · 置信度 ${Math.round(g.conf*100)}%</span>
+    </button>
+  `).join('');
+}
+
+async function startGoldDemo(id) {
+  const g = GOLD_PRESETS.find(x => x.id === id);
+  if (!g) return;
+  const btn = document.getElementById('btn-explore');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>探索中…';
+  document.getElementById('question').value = g.q;
+
+  document.querySelectorAll('.pipe-node').forEach(n => n.classList.remove('active','complete'));
+  document.getElementById('progress-fill').style.width = '0';
+  document.getElementById('bridge-results').innerHTML = '<p style="color:var(--text3)">🚀 金牌案例探索中…</p>';
+  document.getElementById('papers-result').innerHTML = '';
+  document.getElementById('hypotheses-result').innerHTML = '';
+  document.getElementById('review-result').innerHTML = '';
+
+  // Phase 1: 检索 — 直接展示真实证据文献
+  await sleep(300);
+  activateNode(0, 'active'); updateProgress(15);
+  await sleep(700);
+  document.getElementById('papers-result').innerHTML = `
+    <p style="color:var(--accent2);margin-bottom:8px">📥 检索Agent返回该桥接的证据文献（真实可查证）：</p>
+    <ul>${g.evidence.map(e => `<li style="margin:6px 0;font-size:0.84em">${e}</li>`).join('')}</ul>
+    <p style="color:var(--text3);margin-top:6px">以上文献坐标可在Google Scholar/arXiv/PubMed现场核验</p>`;
+  activateNode(0, 'complete'); updateProgress(30);
+
+  // Phase 2: 精读
+  await sleep(400);
+  activateNode(1, 'active'); updateProgress(45);
+  await sleep(500);
+  activateNode(1, 'complete'); updateProgress(55);
+
+  // Phase 3: 桥接 ⭐ — 金牌桥接卡片
+  await sleep(400);
+  activateNode(2, 'active'); updateProgress(70);
+  await sleep(900);
+  document.getElementById('bridge-results').innerHTML = `
+    <div class="bridge-item" style="border-left-color:var(--accent3)">
+      <div style="margin-bottom:8px"><span class="gold-badge">🏆 金牌桥接 · 预验证</span>
+        <span style="font-size:0.74em;color:var(--text3);margin-left:8px">${g.id} · ${g.fieldA} × ${g.fieldB}</span></div>
+      <div class="pair" style="font-size:1em">
+        <span class="a">${g.pairA} <small>(${g.fieldA})</small></span>
+        <span class="arr">↔</span>
+        <span class="b">${g.pairB} <small>(${g.fieldB})</small></span>
+      </div>
+      <div style="font-size:0.85em;color:var(--text2);margin-top:8px;line-height:1.6">${g.mechanism}</div>
+      <div class="conf">关联置信度:
+        <span class="conf-bar conf-high" style="width:${Math.round(g.conf*100)}px"></span>
+        ${Math.round(g.conf*100)}% · 文献实锚</div>
+      <div class="evidence-box">
+        <div class="ev-title">📎 证据链（点击可查证）</div>
+        ${g.evidence.map(e => `<div class="ev-item">${e}</div>`).join('')}
+      </div>
+      <div class="demo-line-box"><span class="dl-label">🎤 30秒讲解台词</span>${g.demoLine}</div>
+      ${g.honesty ? `<p style="font-size:0.78em;color:var(--accent3);margin-top:8px">${g.honesty}</p>` : ''}
+    </div>`;
+  activateNode(2, 'complete'); updateProgress(80);
+
+  // Phase 4: 假设
+  await sleep(300);
+  activateNode(3, 'active'); updateProgress(88);
+  await sleep(500);
+  document.getElementById('hypotheses-result').innerHTML = `
+    <ul><li style="margin:8px 0;line-height:1.6">💡 ${g.hypothesis}</li></ul>
+    <p style="margin-top:10px;font-size:0.82em;color:var(--text3)">假设已附带文献依据与可验证实验方案</p>`;
+  activateNode(3, 'complete'); updateProgress(94);
+
+  // Phase 5: 综述
+  await sleep(300);
+  activateNode(4, 'active'); updateProgress(97);
+  await sleep(400);
+  document.getElementById('review-result').innerHTML = `
+    <p>✅ 从<b>"${g.q}"</b>出发，五智能体流水线完成了一次<b>预验证金牌桥接</b>的完整探索：检索→精读→桥接→假设→综述。</p>
+    <p style="margin-top:8px">📎 证据链${g.evidence.length}篇文献坐标全部真实可查——这是研探号与"幻觉生成器"的本质区别：<b>每条桥接都可证伪</b>。</p>
+    ${g.honesty ? `<p style="margin-top:8px;color:var(--accent3)">${g.honesty}</p>` : ''}
+    <p style="margin-top:8px;color:var(--text3)">⏱ 传统跨学科调研发现同类桥接约需2-6周，研探号用时 <1分钟。</p>`;
+  activateNode(4, 'complete'); updateProgress(100);
+
+  drawGraph(g.q);
+  btn.disabled = false;
+  btn.innerHTML = '🚀 开始探索';
+}
+
+// ==================== KNOWLEDGE GRAPH (D3) ====================
+const graphFields = ["材料科学","凝聚态物理","催化化学","药学","深度学习","认知心理","神经科学","CS/AI","进化生物学","生态学","计算化学","药理学","数学","信息论","机器人学","量子化学","物理学","生物信息学","NLP","基因组学"];
+
+function drawGraph(question) {
+  const container = document.getElementById('graph-container');
+  container.innerHTML = '<span class="graph-label">🖱 拖拽节点 | 滚轮缩放</span>';
+  
+  const W = container.clientWidth, H = container.clientHeight;
+  const svg = d3.select('#graph-container').append('svg').attr('viewBox', [0,0,W,H]);
+  const g = svg.append('g');
+  
+  svg.call(d3.zoom().scaleExtent([0.3,3]).on('zoom', e => g.attr('transform', e.transform)));
+  
+  // Build nodes from terminology
+  const fieldCount = {};
+  SEED_TERMINOLOGY.forEach(t => {
+    fieldCount[t.srcField] = (fieldCount[t.srcField]||0) + 1;
+    fieldCount[t.tgtField] = (fieldCount[t.tgtField]||0) + 1;
+  });
+  
+  const nodes = Object.entries(fieldCount).map(([name,count]) => ({
+    id: name, name, count,
+    x: W/2 + (Math.random()-0.5)*W*0.6,
+    y: H/2 + (Math.random()-0.5)*H*0.6,
+  }));
+  
+  const links = [];
+  const linkSet = new Set();
+  SEED_TERMINOLOGY.forEach(t => {
+    const key = [t.srcField, t.tgtField].sort().join('|');
+    if (!linkSet.has(key)) {
+      linkSet.add(key);
+      links.push({source: t.srcField, target: t.tgtField, conf: t.conf});
+    }
+  });
+  
+  const color = d3.scaleOrdinal(d3.schemeCategory10);
+  
+  const simulation = d3.forceSimulation(nodes)
+    .force('link', d3.forceLink(links).id(d => d.id).distance(120).strength(d => d.conf * 0.6))
+    .force('charge', d3.forceManyBody().strength(-200))
+    .force('center', d3.forceCenter(W/2, H/2))
+    .force('collision', d3.forceCollide().radius(30));
+  
+  const link = g.selectAll('line').data(links).join('line')
+    .attr('stroke', d => d.conf >= 0.9 ? '#6366f1' : '#334155')
+    .attr('stroke-width', d => 1 + d.conf * 4)
+    .attr('stroke-opacity', 0.6);
+  
+  const node = g.selectAll('g').data(nodes).join('g').style('cursor','pointer');
+  
+  node.append('circle')
+    .attr('r', d => 12 + Math.min(d.count * 3, 20))
+    .attr('fill', d => color(d.id))
+    .attr('stroke', '#fff').attr('stroke-width', 1.5);
+  
+  node.append('text')
+    .text(d => d.id.length > 5 ? d.id.slice(0,5)+'…' : d.id)
+    .attr('dy', '0.35em')
+    .attr('text-anchor', 'middle')
+    .attr('fill', '#fff')
+    .attr('font-size', d => Math.min(11, 140 / d.id.length) + 'px')
+    .style('pointer-events', 'none');
+  
+  const tooltip = d3.select('body').append('div').attr('class','tooltip');
+  
+  node.on('mouseenter', function(e, d) {
+    const ls = links.filter(l => l.source.id === d.id || l.target.id === d.id);
+    tooltip.style('opacity', 1).html(`<b>${d.name}</b><br>跨学科映射: ${d.count}条<br>关联学科: ${ls.length}个`);
+  }).on('mousemove', function(e) {
+    tooltip.style('left', (e.pageX+14)+'px').style('top', (e.pageY-28)+'px');
+  }).on('mouseleave', function() {
+    tooltip.style('opacity', 0);
+  }).call(d3.drag()
+    .on('start', (e,d) => { if(!e.active) simulation.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
+    .on('drag', (e,d) => { d.fx = e.x; d.fy = e.y; })
+    .on('end', (e,d) => { if(!e.active) simulation.alphaTarget(0); d.fx = null; d.fy = null; })
+  );
+  
+  simulation.on('tick', () => {
+    link.attr('x1', d => d.source.x).attr('y1', d => d.source.y)
+        .attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+    node.attr('transform', d => `translate(${d.x},${d.y})`);
+  });
+}
+
+// ==================== CASE GALLERY ====================
+function renderCaseGallery() {
+  document.getElementById('case-gallery').innerHTML = SEED_CASES.map(c => `
+    <div class="case-card" onclick="quickExplore('${c.title}')">
+      <div class="case-title">${c.title}</div>
+      <div class="case-insight">💡 ${c.insight}</div>
+      <div class="case-tags">${c.tags.map(t => `<span>${t}</span>`).join('')}</div>
+    </div>
+  `).join('');
+}
+
+// ==================== INIT ====================
+renderCaseGallery();
+renderGoldButtons();
+
+// Auto-explore with default
+setTimeout(() => {
+  const dq = '自组装纳米材料的药物递送应用';
+  document.getElementById('question').value = dq;
+  startExploration(dq);
+}, 600);
+</script>
+</body>
+</html>

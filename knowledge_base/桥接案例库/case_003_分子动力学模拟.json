@@ -1,0 +1,17 @@
+{
+  "id": "CASE-003",
+  "title": "分子动力学模拟",
+  "year": 1957,
+  "from_fields": [
+    "物理学",
+    "统计力学"
+  ],
+  "to_field": "化学/生物学/材料科学",
+  "problem": "如何模拟分子系统的微观动力学行为？",
+  "source_discovery": "经典力学的牛顿运动方程可以描述分子的运动轨迹；统计力学提供了微观到宏观的桥梁",
+  "transfer_mechanism": "Alder & Wainwright(1957)用计算机首次模拟硬球系统→Rahman(1964)模拟液态氩→Karplus/Levitt/Warshel(1970s)建立生物大分子的力场模拟",
+  "key_cross_disciplinary_insight": "牛顿力学+统计力学=通用的分子模拟框架，关键在于力场参数的选择而非物理原理的不同",
+  "verification_evidence": "Karplus/Levitt/Warshel获诺贝尔化学奖2013",
+  "impact": "蛋白质折叠、药物设计、材料预测等几乎所有分子层面研究的核心工具",
+  "cross_discipline_type": "方法泛化(从物理模型到化学/生物应用)"
+}

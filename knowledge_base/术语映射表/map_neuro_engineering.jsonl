@@ -1,0 +1,8 @@
+{"id": "MAP-097", "src_term": "脉冲神经网络", "src_field": "神经形态计算", "target_term": "动作电位", "target_field": "神经电生理", "relation": "概念来源", "confidence": 0.93, "explanation": "SNN的LIF模型=Hodgkin-Huxley神经元模型简化版，时间编码=发放率编码"}
+{"id": "MAP-098", "src_term": "储备池计算", "src_field": "机器学习", "target_term": "微柱", "target_field": "皮层神经科学", "relation": "概念类比", "confidence": 0.77, "explanation": "Echo State Network的储备池=皮层微柱的循环连接，高维非线性投影→线性读出"}
+{"id": "MAP-099", "src_term": "脑机接口", "src_field": "神经工程", "target_term": "神经解码", "target_field": "计算神经科学", "relation": "概念同构", "confidence": 0.92, "explanation": "BCI运动想象分类=群体向量算法(PVA)/卡尔曼滤波解码运动皮层发放"}
+{"id": "MAP-100", "src_term": "深度脑刺激", "src_field": "神经调控", "target_term": "闭环控制", "target_field": "控制工程", "relation": "方法论类比", "confidence": 0.86, "explanation": "DBS闭环调节=过程控制PID回路，LFP反馈→刺激参数自适应调整"}
+{"id": "MAP-101", "src_term": "方向选择性", "src_field": "视觉神经科学", "target_term": "光流", "target_field": "计算机视觉", "relation": "概念来源", "confidence": 0.9, "explanation": "Hubel&Wiesel V1方向选择性细胞=Horn-Schunck光流算法，运动检测的共同原理"}
+{"id": "MAP-102", "src_term": "位置细胞", "src_field": "海马神经科学", "target_term": "SLAM", "target_field": "机器人学", "relation": "概念来源", "confidence": 0.88, "explanation": "位置细胞+网格细胞(O'Keefe+Moser)=RatSLAM/NeuroSLAM，认知地图→机器人导航"}
+{"id": "MAP-103", "src_term": "奖励预测误差", "src_field": "多巴胺神经科学", "target_term": "TD误差", "target_field": "强化学习", "relation": "概念同构", "confidence": 0.97, "explanation": "Schultz多巴胺发放=TD-learning δ(t)=r+γV(s′)-V(s)，AI最惊艳的神经科学发现"}
+{"id": "MAP-104", "src_term": "默认模式网络", "src_field": "fMRI/认知神经", "target_term": "潜在状态空间模型", "target_field": "机器学习", "relation": "概念类比", "confidence": 0.74, "explanation": "DMN自发性活动=VAE的潜在空间采样，静息态→内部生成模型的先验采样"}

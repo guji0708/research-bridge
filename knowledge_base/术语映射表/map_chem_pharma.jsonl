@@ -1,0 +1,8 @@
+{"id": "MAP-089", "src_term": "QSAR", "src_field": "计算化学", "target_term": "结构-活性关系", "target_field": "药物化学", "relation": "概念同构", "confidence": 0.96, "explanation": "定量构效关系QSAR=药物设计的核心方法，从分子描述符预测生物活性"}
+{"id": "MAP-090", "src_term": "分子对接", "src_field": "计算化学", "target_term": "药物筛选", "target_field": "药理学", "relation": "方法同源", "confidence": 0.95, "explanation": "AutoDock Vina分子对接=虚拟筛选(VS)，锁钥假说→打分函数→先导化合物"}
+{"id": "MAP-091", "src_term": "释放曲线", "src_field": "高分子化学", "target_term": "药代动力学", "target_field": "药学", "relation": "机制类比", "confidence": 0.83, "explanation": "聚合物降解控释=PK模型(一室/二室)，Higuchi方程=扩散-溶出耦合"}
+{"id": "MAP-092", "src_term": "点击化学", "src_field": "有机合成", "target_term": "生物正交反应", "target_field": "化学生物学", "relation": "概念来源", "confidence": 0.91, "explanation": "Sharpless点击化学=生物正交化学(Bertozzi)，CuAAC→SPAAC(活细胞内不干扰)"}
+{"id": "MAP-093", "src_term": "配位化学", "src_field": "无机化学", "target_term": "金属药物", "target_field": "药物化学", "relation": "方法同源", "confidence": 0.9, "explanation": "顺铂Pt(II)配位→DNA交联→凋亡，配位化学直接指导金属抗癌药设计"}
+{"id": "MAP-094", "src_term": "分子印迹", "src_field": "高分子化学", "target_term": "抗体模拟", "target_field": "免疫学", "relation": "功能类比", "confidence": 0.82, "explanation": "分子印迹聚合物(MIP)=人工抗体/塑料抗体，模板→功能单体→交联→洗脱"}
+{"id": "MAP-095", "src_term": "手性", "src_field": "有机化学", "target_term": "对映体选择性", "target_field": "药理学", "relation": "概念同构", "confidence": 0.93, "explanation": "手性中心R/S=药物对映体Eutomer/Distomer，反应停悲剧→FDA手性药物指南"}
+{"id": "MAP-096", "src_term": "PROTAC", "src_field": "化学生物学", "target_term": "靶向蛋白降解", "target_field": "药物化学", "relation": "概念同构", "confidence": 0.94, "explanation": "PROTAC劫持E3泛素连接酶=双功能分子=事件驱动药理学(event-driven pharmacology)"}

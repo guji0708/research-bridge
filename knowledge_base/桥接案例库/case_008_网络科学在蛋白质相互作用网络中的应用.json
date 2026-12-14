@@ -1,0 +1,17 @@
+{
+  "id": "CASE-008",
+  "title": "网络科学在蛋白质相互作用网络中的应用",
+  "year": 1999,
+  "from_fields": [
+    "社会学",
+    "图论"
+  ],
+  "to_field": "生物学/系统生物学",
+  "problem": "如何从海量蛋白质相互作用数据中识别关键蛋白和功能模块？",
+  "source_discovery": "社会网络分析的中心性、模块化、小世界特性、无标度分布等概念",
+  "transfer_mechanism": "Barabasi & Albert(1999)发现无标度网络→Jeong et al.(2001)发现在蛋白质相互作用网络中同样存在无标度特性：少数Hub蛋白连接绝大多数相互作用",
+  "key_cross_disciplinary_insight": "从社交网络到分子网络，复杂网络的涌现规律是跨越尺度的普适原理",
+  "verification_evidence": "Hub蛋白的缺失在实验上被验证为致死性，与网络的脆弱性理论预测一致",
+  "impact": "系统生物学的基础工具，药物靶点识别的网络药理学方法",
+  "cross_discipline_type": "框架迁移(从社会学网络分析到分子网络分析)"
+}

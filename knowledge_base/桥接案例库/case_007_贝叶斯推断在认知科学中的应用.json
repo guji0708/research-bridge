@@ -1,0 +1,17 @@
+{
+  "id": "CASE-007",
+  "title": "贝叶斯推断在认知科学中的应用",
+  "year": 1990,
+  "from_fields": [
+    "统计学",
+    "贝叶斯概率论"
+  ],
+  "to_field": "认知科学/神经科学",
+  "problem": "人脑如何进行不确定条件下的推理和决策？",
+  "source_discovery": "贝叶斯定理(1763)提供了从先验+似然计算后验概率的规范框架",
+  "transfer_mechanism": "Knill & Richards(1996)提出感知即贝叶斯推断→人脑的多感官融合、视觉错觉、运动控制都可以用贝叶斯框架精确预测",
+  "key_cross_disciplinary_insight": "人类认知的许多偏差可能不是缺陷，而是贝叶斯最优推断在有限样本下的自然行为",
+  "verification_evidence": "视觉错觉(如Flash-Lag效应)在贝叶斯模型中得到定量预测",
+  "impact": "计算神经科学的核心理论框架",
+  "cross_discipline_type": "规范框架迁移(从统计学到脑科学)"
+}

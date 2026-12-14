@@ -1,0 +1,26 @@
+{
+  "id": "case_028",
+  "title": "数字孪生心脏 — 从计算流体力学到个性化手术规划",
+  "from_fields": [
+    "计算流体力学",
+    "有限元分析"
+  ],
+  "to_field": "心脏外科/介入心脏病学",
+  "problem": "如何在做手术前精确预测每个具体患者的手术效果？",
+  "source_discovery": "Taylor(1999)首次用CFD模拟动脉血流。Trayanova组将有限元扩展到心脏电-力耦合全器官尺度。",
+  "key_cross_disciplinary_insight": "心脏=电(激发)→力(收缩)→流(泵血)的多物理场耦合系统。FEM/CFD+MRI数据→个性化边界条件→bidomain方程+非线性材料模型→仿真预测。",
+  "transfer_mechanism": "工程仿真→临床决策：患者MRI/CT→个性化心脏几何→组织属性(纤维方向/疤痕)+电生理模型→心室心动过速消融靶点预测→FDA已批准用于临床。",
+  "impact": "FDA批准HeartFlow FFR-CT(冠脉血流), Trayanova VT消融预测系统。每年数万例VT消融入组使用。",
+  "lessons": "工程学中的'先仿真后建造'范式移植到医学='先仿真后手术'—这种范式移植是跨学科的最高境界。",
+  "key_papers": [
+    "Trayanova Circ Res 2011",
+    "Arevalo Nat Biomed Eng 2016",
+    "Prakosa Nat Biomed Eng 2022"
+  ],
+  "tags": [
+    "数字孪生",
+    "心脏建模",
+    "CFD",
+    "个性化医学"
+  ]
+}

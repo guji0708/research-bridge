@@ -1,0 +1,6 @@
+{"id": "MAP-105", "src_term": "生态位", "src_field": "生态学", "target_term": "特征空间分化", "target_field": "机器学习/集成学习", "relation": "概念类比", "confidence": 0.79, "explanation": "物种生态位分化(competitive exclusion)=集成学习中弱分类器的特征空间分化+多样性"}
+{"id": "MAP-106", "src_term": "协同进化", "src_field": "进化生物学", "target_term": "对抗训练", "target_field": "深度学习/安全", "relation": "机制类比", "confidence": 0.86, "explanation": "宿主-病原体军备竞赛=GAN/对抗训练，红皇后假说=minimax鞍点博弈"}
+{"id": "MAP-107", "src_term": "食物网", "src_field": "生态学", "target_term": "错误反向传播", "target_field": "深度学习", "relation": "结构类比", "confidence": 0.73, "explanation": "食物网能量流动(营养级联)=计算图梯度流动(链式法则)，都是有向图上的流"}
+{"id": "MAP-108", "src_term": "群体智能", "src_field": "动物行为/生态", "target_term": "联邦学习", "target_field": "分布式AI", "relation": "概念类比", "confidence": 0.82, "explanation": "蚂蚁信息素/蜜蜂摇摆舞=联邦平均FedAvg，个体局部信息→群体最优决策"}
+{"id": "MAP-109", "src_term": "恢复力/韧性", "src_field": "生态系统", "target_term": "鲁棒性", "target_field": "AI安全/系统工程", "relation": "概念类比", "confidence": 0.84, "explanation": "生态系统扰动后恢复稳定=神经网络对抗扰动/adversarial robustness，同一数学框架"}
+{"id": "MAP-110", "src_term": "入侵物种", "src_field": "生态学", "target_term": "后门攻击", "target_field": "AI安全", "relation": "概念类比", "confidence": 0.76, "explanation": "外来物种→生态系统=Sleeper Agent→模型供应链，潜伏→触发→破坏"}

@@ -1,0 +1,10 @@
+{"id": "MAP-071", "src_term": "傅里叶变换", "src_field": "数学/调和分析", "target_term": "衍射图样", "target_field": "光学/晶体学", "relation": "数学本源", "confidence": 0.97, "explanation": "Fraunhofer衍射=物函数的傅里叶变换，倒空间=频率域，XRD=晶体结构的FT"}
+{"id": "MAP-072", "src_term": "特征值问题", "src_field": "线性代数", "target_term": "定态Schrödinger方程", "target_field": "量子力学", "relation": "数学本源", "confidence": 0.98, "explanation": "Schrödinger方程Hψ=Eψ=矩阵特征值问题，所有量子态=算符的特征向量"}
+{"id": "MAP-073", "src_term": "流形", "src_field": "微分几何", "target_term": "状态空间", "target_field": "控制理论", "relation": "概念同构", "confidence": 0.84, "explanation": "微分流形上动力学=非线性控制的状态空间几何方法(Agrachev几何控制)"}
+{"id": "MAP-074", "src_term": "群论", "src_field": "抽象代数", "target_term": "对称性分析", "target_field": "晶体学/分子光谱", "relation": "数学本源", "confidence": 0.96, "explanation": "点群/空间群=群表示论直接应用，IR/Raman活性的选择定则由特征标表决定"}
+{"id": "MAP-075", "src_term": "拓扑不变量", "src_field": "代数拓扑", "target_term": "拓扑绝缘体", "target_field": "凝聚态物理", "relation": "概念来源", "confidence": 0.94, "explanation": "Chern number/TKNN不变量=Gauss-Bonnet定理的物理实现，拓扑→量子Hall效应"}
+{"id": "MAP-076", "src_term": "蒙特卡罗方法", "src_field": "计算数学/统计", "target_term": "路径积分", "target_field": "量子场论", "relation": "方法论同源", "confidence": 0.89, "explanation": "Metropolis-Hastings MCMC=格点QCD的路径积分采样，同一随机采样框架"}
+{"id": "MAP-077", "src_term": "偏微分方程", "src_field": "数学分析", "target_term": "流体动力学", "target_field": "航空航天/气象", "relation": "数学本源", "confidence": 0.91, "explanation": "Navier-Stokes方程=Euler方程+粘性项，湍流→数学Clay千禧年七大难题"}
+{"id": "MAP-078", "src_term": "随机过程", "src_field": "概率论", "target_term": "布朗运动", "target_field": "软物质物理/金融", "relation": "数学本源", "confidence": 0.93, "explanation": "Wiener过程→胶体粒子的随机行走→股票价格的几何布朗运动(Black-Scholes)"}
+{"id": "MAP-079", "src_term": "图论", "src_field": "离散数学", "target_term": "化学反应网络", "target_field": "系统生物学", "relation": "方法论类比", "confidence": 0.86, "explanation": "有向图的强连通分量=代谢网络的自催化闭合回路(autocatalytic sets)"}
+{"id": "MAP-080", "src_term": "信息瓶颈", "src_field": "信息论", "target_term": "表征学习", "target_field": "深度学习", "relation": "理论指导", "confidence": 0.88, "explanation": "Tishby信息瓶颈理论=深度网络逐层压缩互信息→最优表征，理论与工程的桥梁"}

@@ -1,0 +1,17 @@
+{
+  "id": "CASE-011",
+  "title": "AlphaFold蛋白质结构预测",
+  "year": 2020,
+  "from_fields": [
+    "CS/AI",
+    "深度学习"
+  ],
+  "to_field": "结构生物学/蛋白质科学",
+  "problem": "如何从氨基酸序列预测蛋白质三维结构？（困扰科学界50年）",
+  "source_discovery": "Transformer架构的自注意力机制特别适合捕获序列中远距离的相互作用",
+  "transfer_mechanism": "DeepMind将Transformer+进化信息(MSA)+结构约束(三角不等式)整合为端到端预测管线→AlphaFold2在CASP14(2020)上达到原子级精度(GDT_TS>90)",
+  "key_cross_disciplinary_insight": "蛋白质折叠问题的解决关键不在生物化学而在信息处理——进化共变信号+注意力机制就是天然的折叠约束",
+  "verification_evidence": "CASP14压倒性优势、开源200M+蛋白质结构预测、几乎所有结构生物学实验室已纳入日常流程",
+  "impact": "结构生物学革命，药物设计加速10倍+，2024年诺贝尔化学奖(David Baker/Demis Hassabis/John Jumper)",
+  "cross_discipline_type": "工具颠覆(从AI到实验科学的范式变革)"
+}

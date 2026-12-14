@@ -1,0 +1,26 @@
+{
+  "id": "case_023",
+  "title": "网络药理学 — 从图论到多靶点药物设计",
+  "from_fields": [
+    "网络科学",
+    "系统生物学"
+  ],
+  "to_field": "药理学/药物设计",
+  "problem": "如何从'一个靶点一个药'升级到系统地理解药物多靶点网络效应？",
+  "source_discovery": "Barabasi(2007)提出'疾病模块'网络理论。Hopkins(2007)提出网络药理学，用系统生物学方法重新理解药物作用。",
+  "key_cross_disciplinary_insight": "疾病不是单一基因故障而是子网络的扰动。药物=多靶点网络扰动器。图的度中心性/介数中心性→靶点关键性排序。",
+  "transfer_mechanism": "图论→药理学：蛋白相互作用网络(PPI)→疾病模块识别→多靶点药物设计→蒲公英酮(Corynoxeine)多靶点抗AD。",
+  "impact": "改变药物研发范式。FDA已批准多个多靶点药物。中医药现代化(多组分多靶点)由此获得现代科学语言。",
+  "lessons": "还原论的局限需要网络思维来突破—这是跨学科方法论的深层革命。",
+  "key_papers": [
+    "Hopkins Nat Chem Biol 2008",
+    "Barabasi Nat Rev Genet 2011",
+    "Li Brief Bioinform 2017"
+  ],
+  "tags": [
+    "网络药理学",
+    "多靶点",
+    "系统生物学",
+    "图论"
+  ]
+}

@@ -1,0 +1,8 @@
+{"id": "MAP-081", "src_term": "注意力机制", "src_field": "深度学习", "target_term": "选择性注意", "target_field": "认知心理学", "relation": "概念来源", "confidence": 0.94, "explanation": "Transformer self-attention=Treisman特征整合理论的注意 spotlight模型"}
+{"id": "MAP-082", "src_term": "对比学习", "src_field": "深度学习", "target_term": "分化泛化", "target_field": "学习心理学", "relation": "概念类比", "confidence": 0.79, "explanation": "SimCLR正负样本对比=知觉学习中的分化(辨微)→泛化(迁移)过程"}
+{"id": "MAP-083", "src_term": "记忆网络", "src_field": "NLP/AI", "target_term": "情景记忆", "target_field": "认知神经科学", "relation": "概念来源", "confidence": 0.85, "explanation": "Neural Turing Machine的外存=海马体情景记忆，快速绑定→慢速皮层巩固"}
+{"id": "MAP-084", "src_term": "好奇心驱动探索", "src_field": "强化学习", "target_term": "内在动机", "target_field": "发展心理学", "relation": "概念来源", "confidence": 0.88, "explanation": "RL intrinsic reward=Deci&Ryan自我决定理论，信息增益→学习的内在奖赏"}
+{"id": "MAP-085", "src_term": "灾难性遗忘", "src_field": "持续学习/增量学习", "target_term": "前摄/倒摄干扰", "target_field": "认知心理学", "relation": "概念类比", "confidence": 0.84, "explanation": "神经网络遗忘旧任务=人类记忆的干扰理论(新旧知识相互覆盖)"}
+{"id": "MAP-086", "src_term": "零样本学习", "src_field": "计算机视觉", "target_term": "类比推理", "target_field": "认知科学", "relation": "概念类比", "confidence": 0.81, "explanation": "zero-shot从属性推新类=人类类比思维(A:B::C:D)的结构映射理论(Gentner)"}
+{"id": "MAP-087", "src_term": "世界模型", "src_field": "RL/具身AI", "target_term": "心理模拟", "target_field": "认知科学", "relation": "概念同构", "confidence": 0.87, "explanation": "Dreamer世界模型=心理旋转/心理漫游，内部生成式模型预测行动后果"}
+{"id": "MAP-088", "src_term": "风格迁移", "src_field": "计算机视觉", "target_term": "具身认知", "target_field": "认知哲学", "relation": "概念类比", "confidence": 0.72, "explanation": "CycleGAN风格迁移=知觉-行动耦合，内容与风格的分离与具身认知表征观"}

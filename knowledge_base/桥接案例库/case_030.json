@@ -1,0 +1,26 @@
+{
+  "id": "case_030",
+  "title": "物理信息神经网络(PINN) — 从微分方程到工业数字孪生",
+  "from_fields": [
+    "计算数学",
+    "偏微分方程"
+  ],
+  "to_field": "工业仿真/气候建模",
+  "problem": "如何在没有大量标注数据的情况下，让神经网络学会遵守物理定律？",
+  "source_discovery": "Raissi(2017)和Karniadakis(2019)提出PINN——在神经网络损失函数中直接嵌入物理定律(PDE)。",
+  "key_cross_disciplinary_insight": "物理定律=先验知识=正则化项。PDE残差作为损失函数→NN学习到的解自动满足物理约束。无需大数据——纯PDE约束即可训练。",
+  "transfer_mechanism": "计算数学→工业应用：Navier-Stokes方程+PINN→流场重建(从稀疏测量点)→工业流体仿真→地震波反演→血液动力学逆问题。",
+  "impact": "NVIDIA SimNet/Modulus深度整合PINN做工业数字孪生(Ansys+NN混合)。气候模型的参数化方案。核聚变等离子体控制。",
+  "lessons": "当代AI最大的突破之一：将科学第一原理'烘焙'进学习框架——数据驱动+物理约束的混合范式。",
+  "key_papers": [
+    "Raissi Science 2019",
+    "Karniadakis Nat Rev Phys 2021",
+    "Lu SIAM Rev 2021(DeepXDE)"
+  ],
+  "tags": [
+    "PINN",
+    "数字孪生",
+    "PDE",
+    "科学机器学习"
+  ]
+}
